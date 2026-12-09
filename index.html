@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Madichie | Software Engineer &amp; Enterprise Architect</title>
+  <meta name="description"
+    content="Gabriel Madichie is an enterprise architect and software engineer building secure, scalable software for shipping, fintech, edutech and oil and gas.">
+  <meta name="keywords"
+    content="Gabriel Madichie, Enterprise Architect, Software Engineer, Fintech, Maritime, Flutter, .NET MAUI, Node.js, Java, Spring Boot, Cloud Architecture">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000000' stroke='%23ff3258' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23ff3258'%3EGM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriel Madichie">
+  <meta property="og:title" content="Gabriel Madichie | Software Engineer &amp; Enterprise Architect">
+  <meta property="og:description"
+    content="Gabriel Madichie is an enterprise architect and software engineer building secure, scalable software for shipping, fintech, edutech and oil and gas.">
+  <meta property="og:image" content="images/dashboard-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabriel Madichie | Software Engineer &amp; Enterprise Architect">
+  <meta name="twitter:description"
+    content="Gabriel Madichie is an enterprise architect and software engineer building secure, scalable software for shipping, fintech, edutech and oil and gas.">
+  <meta name="twitter:image" content="images/dashboard-preview.png">
+  <link id="canonical-link" rel="canonical" href="https://garbyx.github.io/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Gabriel Madichie",
+      "jobTitle": "Enterprise Architect & Software Engineer",
+      "description": "Enterprise architect and software engineer building secure, scalable software for shipping, fintech, edutech and oil and gas.",
+      "email": "mailto:amadichie@yahoo.com",
+      "url": "https://garbyx.github.io/",
+      "sameAs": [
+        "https://github.com/GarbyX",
+        "https://www.linkedin.com/in/gabriel13/",
+        "https://dev.to/garbyx",
+        "https://garby.hashnode.dev/"
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* --------------------------------------- */
+    /* ----- Basic Setup ----- */
+    /* --------------------------------------- */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: inherit;
+    }
+
+    :root {
+      --font-size-small: 1.8rem;
+      --font-size-normal: 2.2rem;
+      --font-size-medium: 2.8rem;
+      --font-size-medium-1: 3.6rem;
+      --font-size-large: 5.5rem;
+      --font-size-huge: 7.5rem;
+      --font-stack: 'Plus Jakarta Sans', sans-serif;
+      --line-height-normal: 1.7;
+      --line-height-small: 1.2;
+      --black: #000000;
+      --surface: #0b0b0d;
+      --pink: #ff3258;
+      --white: #f0e9f2;
+      --white-1: rgba(229, 229, 230, 0.85);
+      --muted: rgba(229, 229, 230, 0.65);
+      --container-max-width: 1180px;
+      --container-normal-width: 800px;
+      --container-medium-width: 720px;
+      --container-small-width: 500px;
+      --gutter-huge: 12rem;
+      --gutter-medium: 6rem;
+      --gutter-normal: 3rem;
+      --gutter-small-1: 2.5rem;
+      --gutter-small: 2rem;
+      --border-light: 1px solid rgb(36, 35, 35);
+    }
+
+    html {
+      font-size: 62.5%;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 1000px) {
+      html {
+        font-size: 52%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      font-size: var(--font-size-small);
+      font-family: var(--font-stack);
+      font-weight: 400;
+      color: var(--white-1);
+      line-height: var(--line-height-normal);
+      background: var(--black);
+      overflow-x: hidden;
+    }
+
+    .row {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1340px) {
+      .row {
+        max-width: 1100px;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .row {
+        padding: 0 var(--gutter-medium);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        padding: 0 var(--gutter-normal);
+      }
+    }
+
+    section {
+      padding: var(--gutter-huge) 0;
+      border-bottom: var(--border-light);
+    }
+
+    img {
+      object-fit: contain;
+      max-width: 100%;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Headlines and Paragraphs ----- */
+    /* --------------------------------------- */
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      line-height: var(--line-height-small);
+      color: var(--white);
+    }
+
+    .heading-primary {
+      line-height: 1.05;
+      font-size: var(--font-size-huge);
+      font-weight: 400;
+    }
+
+    @media (max-width: 900px) {
+      .heading-primary {
+        font-size: 6rem;
+      }
+    }
+
+    h2 {
+      font-size: var(--font-size-large);
+      margin-bottom: var(--gutter-medium);
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      height: 2px;
+      width: 10rem;
+      background: var(--pink);
+      margin: var(--gutter-small) 0;
+    }
+
+    h3 {
+      font-size: var(--font-size-medium-1);
+      margin-bottom: var(--gutter-small);
+    }
+
+    @media (max-width: 500px) {
+      .heading-primary {
+        font-size: var(--font-size-large);
+      }
+
+      h2 {
+        font-size: var(--font-size-medium-1);
+      }
+
+      h3 {
+        font-size: var(--font-size-medium);
+      }
+    }
+
+    p {
+      margin: var(--gutter-small-1) 0;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Buttons and Links ----- */
+    /* --------------------------------------- */
+
+    a {
+      color: var(--white);
+      font-weight: 400;
+      font-family: 'Jost', sans-serif;
+      transition: all 0.2s;
+      outline: 2px solid transparent;
+    }
+
+    button:focus,
+    a:focus {
+      outline: 2px solid var(--pink);
+    }
+
+    body:not(.user-is-tabbing) button:focus,
+    body:not(.user-is-tabbing) a:focus {
+      outline: none;
+    }
+
+    .link:hover {
+      color: var(--pink);
+    }
+
+    .btn {
+      position: relative;
+      display: inline-block;
+      padding: 1rem 3.8rem;
+      text-decoration: none;
+      color: var(--white);
+      border: 1px solid var(--pink);
+      background: transparent;
+      font-family: 'Jost', sans-serif;
+      font-size: var(--font-size-small);
+      font-weight: 400;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .btn::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 100%;
+      background: var(--pink);
+      height: 100%;
+      z-index: -1;
+      transition: all 0.2s cubic-bezier(1, 0.68, 0.16, 0.9);
+    }
+
+    .btn:hover::after,
+    .btn:focus::after {
+      right: 0;
+    }
+
+    .btn--pink {
+      background: var(--pink);
+      transition: all 0.2s;
+    }
+
+    .btn--pink::after {
+      display: none;
+    }
+
+    .btn--pink:hover,
+    .btn--pink:focus {
+      background: transparent;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .link__text {
+      position: relative;
+      display: inline-block;
+      padding: 0.6rem;
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--pink);
+      z-index: 1;
+    }
+
+    .link__text::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 100%;
+      background: var(--pink);
+      height: 100%;
+      z-index: -1;
+      transition: all 0.2s cubic-bezier(1, 0.68, 0.16, 0.9);
+    }
+
+    .link__text:hover::after,
+    .link__text:focus::after {
+      right: 0;
+    }
+
+    .link__text span {
+      padding-left: 1rem;
+      font-family: sans-serif;
+    }
+
+    /* ----- Back to Top ----- */
+
+    .back-to-top {
+      position: fixed;
+      bottom: 4rem;
+      right: 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 5.5rem;
+      width: 5.5rem;
+      background-color: var(--pink);
+      border-radius: 50%;
+      z-index: 10;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s;
+      text-decoration: none;
+    }
+
+    .back-to-top svg {
+      height: 2.6rem;
+      width: 2.6rem;
+      stroke: var(--white);
+    }
+
+    @media (max-width: 900px) {
+      .back-to-top {
+        right: 2rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .back-to-top {
+        right: 1rem;
+      }
+    }
+
+    /* --------------------------------------- */
+    /* ----- Navigation ----- */
+    /* --------------------------------------- */
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--gutter-normal) 0;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav__brand {
+      font-family: 'Jost', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav__brand span {
+      color: var(--pink);
+    }
+
+    .nav__items {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav__item:not(:last-child) {
+      margin-right: var(--gutter-medium);
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        justify-content: center;
+      }
+
+      .nav__item:not(:last-child) {
+        margin-right: var(--gutter-normal);
+      }
+    }
+
+    .nav__link {
+      position: relative;
+      display: inline-block;
+      padding: 1rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 100%;
+      display: inline-block;
+      height: 1rem;
+      background: var(--white);
+      transition: all 0.25s cubic-bezier(1, 0.68, 0.16, 0.9);
+    }
+
+    .nav__link:hover {
+      color: var(--pink);
+    }
+
+    .nav__link:hover::after {
+      right: 0;
+      height: 2px;
+      background: var(--pink);
+    }
+
+    /* --------------------------------------- */
+    /* ----- Header ----- */
+    /* --------------------------------------- */
+
+    .header {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 50, 88, 0.18), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(255, 50, 88, 0.09), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #050507;
+      background-size: 100% 100%, 100% 100%, 6rem 6rem, 6rem 6rem, 100% 100%;
+      border-bottom: var(--border-light);
+      font-size: var(--font-size-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header__text-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: var(--gutter-medium) 0 var(--gutter-huge);
+      width: 100%;
+    }
+
+    .header__text {
+      max-width: 82rem;
+    }
+
+    .header__text p {
+      margin: 2rem 0 3.5rem;
+      max-width: var(--container-medium-width);
+      font-family: 'Jost', sans-serif;
+      font-size: var(--font-size-medium);
+      color: var(--white-1);
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        text-align: center;
+      }
+
+      .header__text p {
+        font-size: 2.2rem;
+      }
+
+      .header .btn-group {
+        justify-content: center;
+      }
+    }
+
+    /* --------------------------------------- */
+    /* ----- Work ----- */
+    /* --------------------------------------- */
+
+    .work__box {
+      display: flex;
+      align-items: center;
+      gap: 6rem;
+    }
+
+    @media (max-width: 900px) {
+      .work__box {
+        align-items: initial;
+        flex-direction: column-reverse;
+        gap: 3.5rem;
+      }
+    }
+
+    .work__box:not(:last-child) {
+      margin-bottom: 14rem;
+    }
+
+    @media (max-width: 600px) {
+      .work__box:not(:last-child) {
+        margin-bottom: 10rem;
+      }
+    }
+
+    .work__text {
+      flex: 0 0 38%;
+    }
+
+    .work__list {
+      list-style-position: inside;
+      margin: 2rem 0 var(--gutter-normal);
+      color: var(--white-1);
+    }
+
+    .work__links {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+      flex-wrap: wrap;
+    }
+
+    .work__code-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--white);
+      transition: transform 0.25s, color 0.2s;
+    }
+
+    .work__code-link:hover {
+      transform: scale(1.15);
+      color: var(--pink);
+    }
+
+    .work__code {
+      display: block;
+      height: 3rem;
+      width: 3rem;
+    }
+
+    .work__image-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .work__image-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: var(--border-light);
+      background: var(--surface);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.25s ease;
+    }
+
+    .work__image-trigger:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .work__image {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .work__zoom-label {
+      position: absolute;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--pink);
+      color: var(--white);
+      font-family: 'Jost', sans-serif;
+      font-size: 1.4rem;
+      padding: 0.4rem 1.2rem;
+    }
+
+    .work__diagram {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 2rem;
+    }
+
+    .work__diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Clients / Industries ----- */
+    /* --------------------------------------- */
+
+    .client__logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .client__item {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 2.4rem 2rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .client__item:hover {
+      border-color: var(--pink);
+    }
+
+    .client__name {
+      font-family: 'Jost', sans-serif;
+      font-size: 2rem;
+      color: var(--white);
+      display: block;
+    }
+
+    .client__meta {
+      font-size: 1.4rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Case Study, Writing, Skills ----- */
+    /* --------------------------------------- */
+
+    .case-box {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 4rem;
+      max-width: 92rem;
+    }
+
+    @media (max-width: 600px) {
+      .case-box {
+        padding: 2.5rem;
+      }
+    }
+
+    .case-box dl {
+      margin-top: 2.5rem;
+    }
+
+    .case-box dt {
+      font-family: 'Jost', sans-serif;
+      font-size: 2.2rem;
+      color: var(--pink);
+      margin-top: 2.4rem;
+    }
+
+    .case-box dd {
+      margin-top: 0.6rem;
+      color: var(--white-1);
+    }
+
+    .case-box ul {
+      margin-top: 1rem;
+      padding-left: 2.2rem;
+    }
+
+    .case-box li {
+      margin: 0.6rem 0;
+    }
+
+    .case-box code {
+      color: var(--pink);
+      font-size: 1.6rem;
+    }
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 5rem;
+    }
+
+    @media (max-width: 850px) {
+      .writing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .posts {
+      list-style: none;
+    }
+
+    .posts li {
+      padding: 1.8rem 0;
+      border-bottom: var(--border-light);
+    }
+
+    .posts a {
+      font-size: 2rem;
+      text-decoration: none;
+    }
+
+    .posts a:hover {
+      color: var(--pink);
+    }
+
+    .posts small {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-size: 1.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 550px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 2rem;
+    }
+
+    .skill-card h4 {
+      font-family: 'Jost', sans-serif;
+      font-size: 2rem;
+      color: var(--pink);
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--white-1);
+    }
+
+    /* --------------------------------------- */
+    /* ----- About ----- */
+    /* --------------------------------------- */
+
+    .about__content {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 8rem;
+    }
+
+    @media (max-width: 900px) {
+      .about__content {
+        flex-direction: column-reverse;
+        align-items: initial;
+        gap: 4rem;
+      }
+    }
+
+    .about__text {
+      flex: 1;
+    }
+
+    .about__photo-container {
+      flex: 0 0 38%;
+    }
+
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border: var(--border-light);
+      box-shadow: 1.4rem 1.4rem 0 rgba(255, 50, 88, 0.22);
+    }
+
+    /* --------------------------------------- */
+    /* ----- Contact ----- */
+    /* --------------------------------------- */
+
+    .contact__info {
+      max-width: var(--container-medium-width);
+    }
+
+    .contact__credentials {
+      margin-top: 4.5rem;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Footer ----- */
+    /* --------------------------------------- */
+
+    .footer {
+      text-align: center;
+      padding: var(--gutter-medium) 0 var(--gutter-normal);
+    }
+
+    .footer__social-links {
+      display: flex;
+      justify-content: center;
+      padding: var(--gutter-normal) 0;
+      list-style: none;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white-1);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer__social-link:hover {
+      color: var(--pink);
+      transform: translateY(-3px);
+    }
+
+    .footer__social-image {
+      height: 3.4rem;
+      width: 3.4rem;
+    }
+
+    .footer__copy {
+      color: var(--muted);
+      font-size: 1.6rem;
+      margin-top: 1rem;
+    }
+
+    /* --------------------------------------- */
+    /* ----- Lightbox ----- */
+    /* --------------------------------------- */
+
+    dialog.lightbox {
+      border: 1px solid var(--pink);
+      padding: 0;
+      max-width: min(105rem, 94vw);
+      max-height: 90vh;
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      margin: auto;
+      box-shadow: 0 2.4rem 6rem rgba(0, 0, 0, 0.85);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.6rem 2rem;
+      border-bottom: var(--border-light);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .lightbox-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lightbox-btn {
+      background: transparent;
+      color: var(--white);
+      border: var(--border-light);
+      padding: 0.6rem 1.4rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.5rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .lightbox-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .lightbox-btn.primary {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--white);
+    }
+
+    .lightbox-btn.primary:hover {
+      background: transparent;
+      color: var(--white);
+    }
+
+    .lightbox-body {
+      padding: 2rem;
+      overflow: auto;
+      max-height: calc(90vh - 8rem);
+      background: #050507;
+      text-align: center;
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: var(--border-light);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ***** Header ***** -->
+  <header class="header" role="banner" id="top">
+    <div class="row">
+      <nav class="nav" role="navigation" aria-label="Primary">
+        <a href="#top" class="nav__brand">Gabriel<span>.</span></a>
+        <ul class="nav__items">
+          <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
+          <li class="nav__item"><a href="#clients" class="nav__link">Industries</a></li>
+          <li class="nav__item"><a href="#case-study" class="nav__link">Case Study</a></li>
+          <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+          <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__text-box">
+      <div class="row" style="width: 100%;">
+        <div class="header__text">
+          <h1 class="heading-primary">
+            <span>Gabriel Madichie</span>
+          </h1>
+          <p>Enterprise Architect, Software Engineer &amp; Flutter/.NET MAUI Developer building secure, scalable systems
+            for shipping, fintech, edutech, and oil &amp; gas.</p>
+          <div class="btn-group">
+            <a href="#contact" class="btn btn--pink">Get in touch</a>
+            <a href="#work" class="btn">View my work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main role="main">
+    <!-- ***** Work ***** -->
+    <section class="work" id="work">
+      <div class="row">
+        <h2>My Work</h2>
+        <div class="work__boxes">
+          <!-- Fintech Backend -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Fintech Backend (Node.js)</h3>
+              <p>A RESTful backend API for fintech applications built with Node.js. It handles customer onboarding,
+                wallet balances, transaction ledgers, and role-based authentication, structured around clear service
+                boundaries and strict request validation so financial state changes remain auditable.</p>
+              <ul class="work__list">
+                <li>Node.js &amp; Express</li>
+                <li>REST API &amp; Ledgers</li>
+                <li>Role-based Authentication</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://github.com/GarbyX/fintech-backend-nodejs" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  View Source <span>&rarr;</span>
+                </a>
+                <a href="https://github.com/GarbyX/fintech-backend-nodejs" title="View Source Code on GitHub"
+                  target="_blank" rel="noopener noreferrer" class="work__code-link">
+                  <svg class="work__code" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <button type="button" class="work__image-trigger gallery-trigger"
+                data-src="images/dashboard-preview.png"
+                data-title="Fintech Backend (Node.js) — Sterling // Verse Dashboard Preview"
+                data-demo="https://github.com/GarbyX/fintech-backend-nodejs"
+                data-demo-label="View Source on GitHub">
+                <img src="images/dashboard-preview.png" class="work__image"
+                  alt="Preview of the Sterling Verse fintech dashboard showing liquidity, recent ledgers and capital transfer"
+                  loading="lazy">
+                <span class="work__zoom-label">Inspect preview</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lagos Port Cargo Pipeline -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Lagos Port Cargo Pipeline</h3>
+              <p>A real-time vessel tracking and multimodal logistics dashboard for Apapa and Tin Can Island ports in
+                Lagos. It shows vessels by berth stage, delay holds, live cargo discharge in TEU, and a harbor map, with
+                data from Firestore, Supabase and a live WebSocket feed.</p>
+              <ul class="work__list">
+                <li>TypeScript &amp; WebSockets</li>
+                <li>Firestore &amp; Supabase</li>
+                <li>Vercel Deployment</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://lagos-port-cargo-manager.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  Visit Site <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <button type="button" class="work__image-trigger gallery-trigger"
+                data-src="images/lagos-port-cargo-manager.vercel.app_.png"
+                data-title="Lagos Port Cargo Pipeline"
+                data-demo="https://lagos-port-cargo-manager.vercel.app/">
+                <img src="images/lagos-port-cargo-manager.vercel.app_.png" class="work__image"
+                  alt="Screenshot of the Lagos Port Cargo Pipeline dashboard showing vessel tracking, harbor map and cargo status grid"
+                  loading="lazy">
+                <span class="work__zoom-label">Inspect preview</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- NIMIS -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>NIMIS: Maritime Intelligence &amp; Administration</h3>
+              <p>An interactive concept and command-center demonstration for Nigeria's maritime domain: maritime domain
+                awareness, automated cabotage and CVFF administration, STCW seafarer verification, ship registry,
+                ISPS/PSC, and MRCC search and rescue incident management.</p>
+              <ul class="work__list">
+                <li>Maritime Domain Awareness</li>
+                <li>Public Sector Workflow</li>
+                <li>Interactive Command Demo</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://imias.vercel.app/" target="_blank" rel="noopener noreferrer" class="link__text">
+                  Visit Site <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <button type="button" class="work__image-trigger gallery-trigger"
+                data-src="images/imias.vercel.app_full.png"
+                data-title="NIMIS: Maritime Intelligence and Administration"
+                data-demo="https://imias.vercel.app/">
+                <img src="images/imias.vercel.app_screenshot.png" class="work__image"
+                  alt="Screenshot of the NIMIS command dashboard with maritime domain awareness radar" loading="lazy">
+                <span class="work__zoom-label">Full view</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stratos -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Stratos: School Curriculum &amp; Exam Prep</h3>
+              <p>Helps Nigerian secondary schools digitize their own curriculum materials, with optional content updates
+                and premium NERDC compliance subscriptions.</p>
+              <ul class="work__list">
+                <li>Edutech SaaS Platform</li>
+                <li>Curriculum Digitization</li>
+                <li>NERDC Compliance</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://stratos-amber-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  Visit Site <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <button type="button" class="work__image-trigger gallery-trigger"
+                data-src="images/stratos-amber-kappa.vercel.app_.png"
+                data-title="Stratos: School Curriculum and Exam Prep"
+                data-demo="https://stratos-amber-kappa.vercel.app/">
+                <img src="images/stratos-amber-kappa.vercel.app_.png" class="work__image"
+                  alt="Screenshot of the Stratos Academy curriculum digitization and hosted LMS dashboard"
+                  loading="lazy">
+                <span class="work__zoom-label">Inspect preview</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payments Journey Guide -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Payments Journey Guide</h3>
+              <p>An interactive explainer of how card and bank payments move from authorization and clearing to
+                settlement and reconciliation.</p>
+              <ul class="work__list">
+                <li>Fintech Architecture</li>
+                <li>Interactive Education</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://payments-infomatic.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  Visit Site <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <div class="work__diagram">
+                <svg viewBox="0 0 560 220" role="img"
+                  aria-label="Diagram showing card and bank payment flow from authorization to clearing, settlement and reconciliation">
+                  <defs>
+                    <marker id="pay-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+                      orient="auto">
+                      <path d="M0 0L10 5L0 10z" fill="#ff3258" />
+                    </marker>
+                  </defs>
+                  <g font-family="Jost,sans-serif" font-size="16" fill="#f0e9f2" text-anchor="middle">
+                    <rect x="20" y="32" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="125" y="67">Authorization</text>
+                    <rect x="330" y="32" width="210" height="58" rx="3" fill="#ff3258" stroke="#ff3258" stroke-width="2" />
+                    <text x="435" y="67" fill="#000000">Clearing</text>
+                    <rect x="330" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="435" y="167">Settlement</text>
+                    <rect x="20" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="125" y="167">Reconciliation</text>
+                  </g>
+                  <g stroke="#ff3258" stroke-width="2" fill="none" marker-end="url(#pay-ar)">
+                    <path d="M230 61H324" />
+                    <path d="M435 90V128" />
+                    <path d="M330 161H236" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Clients & Industries ***** -->
+    <section class="client" id="clients">
+      <div class="row">
+        <h2>Industries &amp; Domains</h2>
+        <div class="client__logos">
+          <div class="client__item">
+            <span class="client__name">Maritime &amp; Shipping</span>
+            <span class="client__meta">Port Logistics &amp; Cabotage</span>
+          </div>
+          <div class="client__item">
+            <span class="client__name">Fintech &amp; Banking</span>
+            <span class="client__meta">Wallets, Ledgers &amp; APIs</span>
+          </div>
+          <div class="client__item">
+            <span class="client__name">Edutech SaaS</span>
+            <span class="client__meta">Curriculum &amp; Exam Prep</span>
+          </div>
+          <div class="client__item">
+            <span class="client__name">Oil &amp; Gas</span>
+            <span class="client__meta">Enterprise Operations</span>
+          </div>
+          <div class="client__item">
+            <span class="client__name">Public Sector (B2G)</span>
+            <span class="client__meta">National Data Pipelines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Case Study & Writing ***** -->
+    <section id="case-study">
+      <div class="row">
+        <h2>Case Study &amp; Writing</h2>
+        <div class="case-box">
+          <h3>Securing high-frequency inter-bank APIs against replay attacks and payload tampering</h3>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7503843703770443776/" target="_blank"
+              rel="noopener noreferrer" class="link__text">Read the original post on LinkedIn <span>&rarr;</span></a></p>
+          <dl>
+            <dt>The problem</dt>
+            <dd>For high-value, cross-institution REST endpoints, basic OAuth2 tokens are not enough. You need
+              cryptographically verifiable, end-to-end data integrity and strict non-repudiation. This is a zero-trust
+              request validation pipeline that eliminates replay attacks and tampering at scale.</dd>
+
+            <dt>The challenge</dt>
+            <dd>High-frequency financial transactions are exposed to three threats:
+              <ul>
+                <li><strong>Payload tampering:</strong> man-in-the-middle manipulation of high-value data in transit.</li>
+                <li><strong>Replay attacks:</strong> intercepted requests re-submitted to drain accounts or duplicate
+                  transfers.</li>
+                <li><strong>Key compromise:</strong> static signing keys are a long-term security liability.</li>
+              </ul>
+            </dd>
+
+            <dt>The architecture</dt>
+            <dd>
+              <ul>
+                <li><strong>Dynamic HMAC-SHA256 payload signing:</strong> clients build a canonical string from HTTP
+                  method, URI, timestamp, nonce and payload hash, sign it with a shared secret, and send it in the
+                  <code>X-Signature</code>, <code>X-Timestamp</code> and <code>X-Nonce</code> headers.</li>
+                <li><strong>Custom Spring Security filter pipeline:</strong> placed upstream of payload deserialization,
+                  so malicious requests are rejected at the edge.</li>
+                <li><strong>Replay guard:</strong> request timestamps must fall inside a strict 300-second drift window,
+                  and nonces are tracked in a distributed cache to prevent re-execution.</li>
+                <li><strong>Hash verification:</strong> the HMAC digest is re-computed over the raw input stream to
+                  verify payload authenticity.</li>
+                <li><strong>Automated key rotation:</strong> an <code>X-Key-Version</code> header lets active signing
+                  keys switch without downtime or breaking active API clients.</li>
+              </ul>
+            </dd>
+
+            <dt>The result</dt>
+            <dd>Moving from transport-layer security to payload-level cryptographic signatures gives guaranteed
+              end-to-end data integrity and non-repudiation for high-value inter-bank API integrations, without
+              sacrificing latency on high-frequency endpoints.</dd>
+          </dl>
+        </div>
+
+        <div class="writing-grid">
+          <div>
+            <h3>Technical Writing</h3>
+            <ul class="posts">
+              <li>
+                <a href="https://dev.to/garbyx/scalable-and-resilient-software-architecture-on-aws-38g9" target="_blank"
+                  rel="noopener noreferrer">Scalable and Resilient Software Architecture on AWS</a>
+                <small>dev.to &bull; February 2024</small>
+              </li>
+              <li>
+                <a href="https://dev.to/garbyx/a-comprehensive-guide-to-aws-ec2-getting-started-best-practices-and-advanced-tips-n20"
+                  target="_blank" rel="noopener noreferrer">A Comprehensive Guide to AWS EC2: Getting Started, Best
+                  Practices, and Advanced Tips</a>
+                <small>dev.to &bull; January 2024</small>
+              </li>
+            </ul>
+            <p>More articles on <a href="https://dev.to/garbyx" target="_blank" rel="noopener noreferrer"
+                class="link">dev.to/garbyx</a> and <a href="https://garby.hashnode.dev/" target="_blank"
+                rel="noopener noreferrer" class="link">garby.hashnode.dev</a>.</p>
+          </div>
+          <div>
+            <h3>Technical Skills</h3>
+            <div class="skills-grid">
+              <div class="skill-card">
+                <h4>Languages &amp; Frameworks</h4>
+                <p>Java, Spring Boot, C# .NET, Node.js, TypeScript, Python, Flutter/Dart, Xcode (iOS)</p>
+              </div>
+              <div class="skill-card">
+                <h4>Data &amp; Security</h4>
+                <p>REST APIs, Swagger/OpenAPI, MySQL, PostgreSQL, end-to-end encryption protocols</p>
+              </div>
+              <div class="skill-card">
+                <h4>Cloud</h4>
+                <p>Microsoft Azure, Amazon Web Services, Google Cloud Platform</p>
+              </div>
+              <div class="skill-card">
+                <h4>DevOps &amp; Architecture</h4>
+                <p>Docker, Linux, CI/CD pipelines, microservices architecture</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** About ***** -->
+    <section class="about" id="about">
+      <div class="row">
+        <h2>About Me</h2>
+        <div class="about__content">
+          <div class="about__text">
+            <p>I'm an enterprise architect, software engineer and Flutter/.NET MAUI mobile developer (iOS and Android)
+              working where complex traditional industries meet digital transformation. My background spans marine
+              engineering, shipping, supply chain, maritime logistics and oil and gas, which gives me a domain-driven
+              view of the business problems I solve.</p>
+            <p>I build secure enterprise applications that scale: from automated bulk data ingestion pipelines for
+              national public sector bodies to mission-critical fintech payment systems, across B2B, B2C and B2G. I
+              enjoy high-impact projects built on cloud architectures, microservices and distributed systems.</p>
+            <div class="btn-group">
+              <a href="https://www.linkedin.com/in/gabriel13/" target="_blank" rel="noopener noreferrer"
+                class="btn">My Resume</a>
+              <a href="https://www.credly.com/users/gabriel-madichie/badges" target="_blank" rel="noopener noreferrer"
+                class="btn btn--pink">Certifications</a>
+            </div>
+          </div>
+          <div class="about__photo-container">
+            <img class="about__photo" src="/assets/aistudio/GM_7ff41cd9.jpeg" alt="Gabriel Madichie">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ***** Contact ***** -->
+  <section class="contact" id="contact">
+    <div class="row">
+      <h2>Get in Touch</h2>
+      <div class="contact__info">
+        <p>Looking to architect a resilient enterprise backend, fintech payment pipeline, or cross-platform mobile
+          application? The quickest way to reach me is via email.</p>
+        <div class="btn-group">
+          <a href="mailto:amadichie@yahoo.com" class="btn btn--pink">Send Email</a>
+          <button type="button" class="btn" id="copy-email" data-email="amadichie@yahoo.com">Copy Email</button>
+        </div>
+        <p>Or email directly: <strong>amadichie@yahoo.com</strong></p>
+
+        <div class="contact__credentials">
+          <h3>Profiles &amp; Credentials</h3>
+          <ul class="posts">
+            <li><a href="https://www.credly.com/users/gabriel-madichie/badges" target="_blank"
+                rel="noopener noreferrer">Credly</a><small>Verified professional certifications</small></li>
+            <li><a href="https://www.cloudskillsboost.google/public_profiles/eceeec99-8a49-43e0-99cf-1ef0aa669035"
+                target="_blank" rel="noopener noreferrer">Google Cloud Skills Boost</a> &amp; <a
+                href="https://me.developers.google.com/u/garby" target="_blank" rel="noopener noreferrer">Google
+                Developer Profile</a></li>
+            <li><a href="https://www.salesforce.com/trailblazer/garbriel" target="_blank"
+                rel="noopener noreferrer">Salesforce Trailblazer</a> &amp; <a
+                href="https://app.pluralsight.com/profile/gabriel-madichie" target="_blank"
+                rel="noopener noreferrer">Pluralsight</a></li>
+            <li><a href="https://community.andela.com/u/ae708fd5" target="_blank" rel="noopener noreferrer">Andela
+                Community</a><small>Mentor</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ***** Footer ***** -->
+  <footer role="contentinfo" class="footer">
+    <div class="row">
+      <ul class="footer__social-links">
+        <li class="footer__social-link-item">
+          <a href="https://github.com/GarbyX" target="_blank" rel="noopener noreferrer" title="GitHub Profile"
+            aria-label="GitHub Profile" class="footer__social-link">
+            <svg class="footer__social-image" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+        </li>
+        <li class="footer__social-link-item">
+          <a href="https://www.linkedin.com/in/gabriel13/" target="_blank" rel="noopener noreferrer"
+            title="LinkedIn Profile" aria-label="LinkedIn Profile" class="footer__social-link">
+            <svg class="footer__social-image" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <li class="footer__social-link-item">
+          <a href="https://dev.to/garbyx" target="_blank" rel="noopener noreferrer" title="dev.to Articles"
+            aria-label="dev.to Articles" class="footer__social-link">
+            <svg class="footer__social-image" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6v4.36h.58c.37 0 .65-.08.84-.23.21-.17.31-.47.31-.89v-2.1c0-.43-.1-.73-.31-.91zm13.44-6.05H3.14C1.4 4 0 5.4 0 7.14v9.72C0 18.6 1.4 20 3.14 20h17.72C22.6 20 24 18.6 24 16.86V7.14C24 5.4 22.6 4 20.86 4zM8.85 13.08c0 .93-.23 1.56-.69 1.91-.41.32-1.01.47-1.8.47H4.69V8.54h1.76c.75 0 1.33.15 1.74.45.44.33.66.96.66 1.88v2.21zm4.6-3.25h-2.16v1.45h1.81v1.27h-1.81v1.63h2.16v1.28h-3.48V8.54h3.48v1.29zm5.47 5.63h-1.4l-1.92-6.92h1.33l1.28 4.86 1.29-4.86h1.33l-1.91 6.92z" />
+            </svg>
+          </a>
+        </li>
+        <li class="footer__social-link-item">
+          <a href="https://garby.hashnode.dev/" target="_blank" rel="noopener noreferrer" title="Hashnode Blog"
+            aria-label="Hashnode Blog" class="footer__social-link">
+            <svg class="footer__social-image" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M22.351 8.019l-6.37-6.37a5.63 5.63 0 0 0-7.962 0l-6.37 6.37a5.63 5.63 0 0 0 0 7.962l6.37 6.37a5.63 5.63 0 0 0 7.962 0l6.37-6.37a5.63 5.63 0 0 0 0-7.962zM12 15.953a3.953 3.953 0 1 1 0-7.906 3.953 3.953 0 0 1 0 7.906z" />
+            </svg>
+          </a>
+        </li>
+        <li class="footer__social-link-item">
+          <a href="mailto:amadichie@yahoo.com" title="Send Email" aria-label="Send Email"
+            class="footer__social-link">
+            <svg class="footer__social-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 Gabriel Madichie. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </a>
+
+  <dialog class="lightbox" id="gallery-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h4 class="lightbox-title" id="lightbox-title"></h4>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous screenshot">Prev</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next screenshot">Next</button>
+        <a class="lightbox-btn primary" id="lightbox-demo" href="#" target="_blank" rel="noopener noreferrer"
+          hidden>Open live demo</a>
+        <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close preview">Close</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const handleFirstTab = (e) => {
+        if (e.key === 'Tab') {
+          document.body.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+          window.addEventListener('mousedown', handleMouseDownOnce);
+        }
+      };
+
+      const handleMouseDownOnce = () => {
+        document.body.classList.remove('user-is-tabbing');
+        window.removeEventListener('mousedown', handleMouseDownOnce);
+        window.addEventListener('keydown', handleFirstTab);
+      };
+
+      window.addEventListener('keydown', handleFirstTab);
+
+      const backToTopButton = document.querySelector('.back-to-top');
+      if (backToTopButton) {
+        window.addEventListener('scroll', () => {
+          const visible = window.scrollY > 700;
+          backToTopButton.style.visibility = visible ? 'visible' : 'hidden';
+          backToTopButton.style.opacity = visible ? '1' : '0';
+          backToTopButton.style.transform = visible ? 'scale(1)' : 'scale(0)';
+        });
+      }
+
+      const canonical = document.getElementById('canonical-link');
+      if (canonical && window.location.origin.startsWith('http')) {
+        const currentUrl = window.location.origin + window.location.pathname;
+        canonical.href = currentUrl;
+        const ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.setAttribute('content', currentUrl);
+        document.head.appendChild(ogUrl);
+      }
+
+      const copyBtn = document.getElementById('copy-email');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2000);
+          } catch {
+            copyBtn.textContent = email;
+          }
+        });
+      }
+
+      const dialog = document.getElementById('gallery-lightbox');
+      const triggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+      if (!dialog || triggers.length === 0) return;
+
+      const img = document.getElementById('lightbox-img');
+      const title = document.getElementById('lightbox-title');
+      const demoLink = document.getElementById('lightbox-demo');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      const closeBtn = document.getElementById('lightbox-close');
+      let currentIndex = 0;
+
+      const showSlide = (index) => {
+        currentIndex = (index + triggers.length) % triggers.length;
+        const trigger = triggers[currentIndex];
+        const thumbImg = trigger.querySelector('img');
+        img.src = trigger.dataset.src;
+        img.alt = thumbImg ? thumbImg.alt : trigger.dataset.title;
+        title.textContent = trigger.dataset.title || '';
+        if (trigger.dataset.demo) {
+          demoLink.href = trigger.dataset.demo;
+          demoLink.textContent = trigger.dataset.demoLabel || 'Open live demo';
+          demoLink.hidden = false;
+        } else {
+          demoLink.hidden = true;
+        }
+      };
+
+      triggers.forEach((trigger, index) => {
+        trigger.addEventListener('click', () => {
+          showSlide(index);
+          dialog.showModal();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+      closeBtn.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showSlide(currentIndex - 1);
+        if (event.key === 'ArrowRight') showSlide(currentIndex + 1);
+      });
+    })();
+  </script>
+</body>
+
+</html>
