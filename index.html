@@ -373,15 +373,20 @@
     }
 
     .nav__brand {
-      font-family: 'Jost', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      color: var(--white);
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
+      transition: transform 0.2s ease;
     }
 
-    .nav__brand span {
-      color: var(--pink);
+    .nav__brand:hover {
+      transform: scale(1.05);
+    }
+
+    .nav__logo {
+      width: 4.4rem;
+      height: 4.4rem;
+      display: block;
     }
 
     .nav__items {
@@ -948,7 +953,12 @@
   <header class="header" role="banner" id="top">
     <div class="row">
       <nav class="nav" role="navigation" aria-label="Primary">
-        <a href="#top" class="nav__brand">Gabriel<span>.</span></a>
+        <a href="#top" class="nav__brand" aria-label="Gabriel Madichie — Home">
+          <svg class="nav__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="12" fill="#000000" stroke="#ff3258" stroke-width="4" />
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="26" fill="#ff3258">GM</text>
+          </svg>
+        </a>
         <ul class="nav__items">
           <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
           <li class="nav__item"><a href="#clients" class="nav__link">Industries</a></li>
