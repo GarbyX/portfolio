@@ -112,6 +112,7 @@
     }
 
     .row {
+      width: 100%;
       max-width: var(--container-max-width);
       margin: 0 auto;
     }
@@ -401,7 +402,7 @@
 
     @media (max-width: 700px) {
       .nav {
-        justify-content: center;
+        justify-content: space-between;
       }
 
       .nav__item:not(:last-child) {
@@ -472,8 +473,45 @@
       max-width: 82rem;
     }
 
+    .header__typing {
+      margin: 2rem 0 0;
+      font-family: 'Jost', sans-serif;
+      font-size: var(--font-size-medium-1);
+      line-height: 1.3;
+      color: var(--white);
+      min-height: 4.8rem;
+    }
+
+    .header__typing .typing {
+      color: var(--pink);
+      font-weight: 500;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      margin-left: 0.2rem;
+      color: var(--pink);
+      font-weight: 400;
+      animation: blink-cursor 0.85s step-end infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-cursor {
+        animation: none;
+      }
+    }
+
     .header__text p {
-      margin: 2rem 0 3.5rem;
+      margin: 1.8rem 0 3.5rem;
       max-width: var(--container-medium-width);
       font-family: 'Jost', sans-serif;
       font-size: var(--font-size-medium);
@@ -483,6 +521,11 @@
     @media (max-width: 600px) {
       .header {
         text-align: center;
+      }
+
+      .header__typing {
+        font-size: 2.6rem;
+        min-height: 3.6rem;
       }
 
       .header__text p {
@@ -736,36 +779,141 @@
       font-size: 1.5rem;
     }
 
-    .skills-grid {
+    .writing-block {
+      margin-top: 6rem;
+      max-width: 92rem;
+    }
+
+    .writing-block .posts {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 2.5rem;
+      margin-bottom: 2.2rem;
     }
 
-    @media (max-width: 550px) {
-      .skills-grid {
+    @media (max-width: 750px) {
+      .writing-block .posts {
         grid-template-columns: 1fr;
       }
     }
 
-    .skill-card {
+    .writing-block .posts li {
       border: var(--border-light);
       background: var(--surface);
-      padding: 2rem;
+      padding: 2.2rem;
+      transition: border-color 0.2s;
     }
 
-    .skill-card h4 {
+    .writing-block .posts li:hover {
+      border-color: var(--pink);
+    }
+
+    /* --------------------------------------- */
+    /* ----- Skills ----- */
+    /* --------------------------------------- */
+
+    .skills-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+    }
+
+    .skill-category {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 2.8rem 3.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .skill-category {
+        padding: 2.2rem 2rem;
+      }
+    }
+
+    .skill-category__title {
       font-family: 'Jost', sans-serif;
-      font-size: 2rem;
-      color: var(--pink);
-      margin-bottom: 0.8rem;
-      font-weight: 400;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
     }
 
-    .skill-card p {
-      margin: 0;
-      font-size: 1.6rem;
-      color: var(--white-1);
+    .skill-category__title::before {
+      content: '';
+      display: inline-block;
+      width: 0.8rem;
+      height: 0.8rem;
+      background: var(--pink);
+      flex-shrink: 0;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+    }
+
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1rem 1.8rem 1rem 1.2rem;
+      background: #050507;
+      border: var(--border-light);
+      color: var(--white);
+      font-family: 'Jost', sans-serif;
+      font-size: 1.7rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+      color: var(--white);
+    }
+
+    .skill-badge__logo-box {
+      width: 3.6rem;
+      height: 3.6rem;
+      padding: 0.5rem;
+      background: #ffffff;
+      border-radius: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-badge__logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .skill-badge__icon-box {
+      width: 3.6rem;
+      height: 3.6rem;
+      padding: 0.6rem;
+      background: rgba(255, 50, 88, 0.12);
+      border: 1px solid rgba(255, 50, 88, 0.35);
+      border-radius: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--pink);
+    }
+
+    .skill-badge__icon {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* --------------------------------------- */
@@ -962,6 +1110,7 @@
         <ul class="nav__items">
           <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
           <li class="nav__item"><a href="#clients" class="nav__link">Industries</a></li>
+          <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
           <li class="nav__item"><a href="#case-study" class="nav__link">Case Study</a></li>
           <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
           <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
@@ -974,8 +1123,11 @@
           <h1 class="heading-primary">
             <span>Gabriel Madichie</span>
           </h1>
-          <p>Enterprise Architect, Software Engineer &amp; Flutter/.NET MAUI Developer building secure, scalable systems
-            for shipping, fintech, edutech, and oil &amp; gas.</p>
+          <div class="header__typing" aria-live="polite">
+            I am <span class="typing" id="typing-role">an Enterprise Architect</span><span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+          <p>Building secure, scalable software systems for shipping, fintech, edutech, and oil &amp; gas across
+            cloud, backend, and mobile platforms.</p>
           <div class="btn-group">
             <a href="#contact" class="btn btn--pink">Get in touch</a>
             <a href="#work" class="btn">View my work</a>
@@ -1203,6 +1355,206 @@
       </div>
     </section>
 
+    <!-- ***** Skills ***** -->
+    <section class="skills" id="skills">
+      <div class="row">
+        <h2>Skills</h2>
+        <div class="skills-categories">
+          <!-- Languages & Databases -->
+          <div class="skill-category">
+            <h3 class="skill-category__title">Languages &amp; Databases</h3>
+            <div class="skill-badges">
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" loading="lazy">
+                </span>
+                <span>Java</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C# logo" loading="lazy">
+                </span>
+                <span>C#</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript logo" loading="lazy">
+                </span>
+                <span>TypeScript</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy">
+                </span>
+                <span>JavaScript</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python logo" loading="lazy">
+                </span>
+                <span>Python</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="Dart logo" loading="lazy">
+                </span>
+                <span>Dart</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo" loading="lazy">
+                </span>
+                <span>PostgreSQL</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">
+                </span>
+                <span>MySQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frameworks & Mobile -->
+          <div class="skill-category">
+            <h3 class="skill-category__title">Frameworks &amp; Mobile</h3>
+            <div class="skill-badges">
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy">
+                </span>
+                <span>Spring Boot</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET MAUI logo" loading="lazy">
+                </span>
+                <span>.NET MAUI</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js logo" loading="lazy">
+                </span>
+                <span>Node.js</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="Express.js logo" loading="lazy">
+                </span>
+                <span>Express.js</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter logo" loading="lazy">
+                </span>
+                <span>Flutter</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xcode/xcode-original.svg" alt="Xcode logo" loading="lazy">
+                </span>
+                <span>Xcode (iOS)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud, DevOps & Tools -->
+          <div class="skill-category">
+            <h3 class="skill-category__title">Cloud, DevOps &amp; Tools</h3>
+            <div class="skill-badges">
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS logo" loading="lazy">
+                </span>
+                <span>AWS</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="Microsoft Azure logo" loading="lazy">
+                </span>
+                <span>Microsoft Azure</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud logo" loading="lazy">
+                </span>
+                <span>Google Cloud</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker logo" loading="lazy">
+                </span>
+                <span>Docker</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux logo" loading="lazy">
+                </span>
+                <span>Linux</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git logo" loading="lazy">
+                </span>
+                <span>Git</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="CI/CD GitHub Actions logo" loading="lazy">
+                </span>
+                <span>CI/CD Pipelines</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__logo-box">
+                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="Swagger OpenAPI logo" loading="lazy">
+                </span>
+                <span>Swagger / OpenAPI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architecture & Security -->
+          <div class="skill-category">
+            <h3 class="skill-category__title">Architecture &amp; Security</h3>
+            <div class="skill-badges">
+              <div class="skill-badge">
+                <span class="skill-badge__icon-box">
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="8.5" y="14" width="7" height="7" rx="1" /><path d="M10 6.5h4M6.5 10v2.5L10 14M17.5 10v2.5L14 14" />
+                  </svg>
+                </span>
+                <span>Microservices</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__icon-box">
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h16M14 6l6 6-6 6M10 6l-6 6 6 6" />
+                  </svg>
+                </span>
+                <span>REST APIs &amp; WebSockets</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__icon-box">
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" /><path d="M9 12l2 2 4-4" />
+                  </svg>
+                </span>
+                <span>E2E Encryption &amp; HMAC</span>
+              </div>
+              <div class="skill-badge">
+                <span class="skill-badge__icon-box">
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M10.5 7L6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
+                  </svg>
+                </span>
+                <span>Distributed Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ***** Case Study & Writing ***** -->
     <section id="case-study">
       <div class="row">
@@ -1251,47 +1603,24 @@
           </dl>
         </div>
 
-        <div class="writing-grid">
-          <div>
-            <h3>Technical Writing</h3>
-            <ul class="posts">
-              <li>
-                <a href="https://dev.to/garbyx/scalable-and-resilient-software-architecture-on-aws-38g9" target="_blank"
-                  rel="noopener noreferrer">Scalable and Resilient Software Architecture on AWS</a>
-                <small>dev.to &bull; February 2024</small>
-              </li>
-              <li>
-                <a href="https://dev.to/garbyx/a-comprehensive-guide-to-aws-ec2-getting-started-best-practices-and-advanced-tips-n20"
-                  target="_blank" rel="noopener noreferrer">A Comprehensive Guide to AWS EC2: Getting Started, Best
-                  Practices, and Advanced Tips</a>
-                <small>dev.to &bull; January 2024</small>
-              </li>
-            </ul>
-            <p>More articles on <a href="https://dev.to/garbyx" target="_blank" rel="noopener noreferrer"
-                class="link">dev.to/garbyx</a> and <a href="https://garby.hashnode.dev/" target="_blank"
-                rel="noopener noreferrer" class="link">garby.hashnode.dev</a>.</p>
-          </div>
-          <div>
-            <h3>Technical Skills</h3>
-            <div class="skills-grid">
-              <div class="skill-card">
-                <h4>Languages &amp; Frameworks</h4>
-                <p>Java, Spring Boot, C# .NET, Node.js, TypeScript, Python, Flutter/Dart, Xcode (iOS)</p>
-              </div>
-              <div class="skill-card">
-                <h4>Data &amp; Security</h4>
-                <p>REST APIs, Swagger/OpenAPI, MySQL, PostgreSQL, end-to-end encryption protocols</p>
-              </div>
-              <div class="skill-card">
-                <h4>Cloud</h4>
-                <p>Microsoft Azure, Amazon Web Services, Google Cloud Platform</p>
-              </div>
-              <div class="skill-card">
-                <h4>DevOps &amp; Architecture</h4>
-                <p>Docker, Linux, CI/CD pipelines, microservices architecture</p>
-              </div>
-            </div>
-          </div>
+        <div class="writing-block">
+          <h3>Technical Writing</h3>
+          <ul class="posts">
+            <li>
+              <a href="https://dev.to/garbyx/scalable-and-resilient-software-architecture-on-aws-38g9" target="_blank"
+                rel="noopener noreferrer">Scalable and Resilient Software Architecture on AWS</a>
+              <small>dev.to &bull; February 2024</small>
+            </li>
+            <li>
+              <a href="https://dev.to/garbyx/a-comprehensive-guide-to-aws-ec2-getting-started-best-practices-and-advanced-tips-n20"
+                target="_blank" rel="noopener noreferrer">A Comprehensive Guide to AWS EC2: Getting Started, Best
+                Practices, and Advanced Tips</a>
+              <small>dev.to &bull; January 2024</small>
+            </li>
+          </ul>
+          <p>More articles on <a href="https://dev.to/garbyx" target="_blank" rel="noopener noreferrer"
+              class="link">dev.to/garbyx</a> and <a href="https://garby.hashnode.dev/" target="_blank"
+              rel="noopener noreferrer" class="link">garby.hashnode.dev</a>.</p>
         </div>
       </div>
     </section>
@@ -1453,6 +1782,50 @@
       };
 
       window.addEventListener('keydown', handleFirstTab);
+
+      const typingEl = document.getElementById('typing-role');
+      if (typingEl) {
+        const roles = [
+          'an Enterprise Architect',
+          'a Java Developer',
+          'a Mobile App Developer',
+          'a Software Engineer'
+        ];
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+          typingEl.textContent = 'an Enterprise Architect, Java & Mobile App Developer';
+        } else {
+          let roleIndex = 0;
+          let charIndex = roles[0].length;
+          let isDeleting = true;
+
+          const tick = () => {
+            const current = roles[roleIndex];
+            if (isDeleting) {
+              charIndex--;
+              typingEl.textContent = current.slice(0, charIndex);
+              if (charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(tick, 350);
+              } else {
+                setTimeout(tick, 42);
+              }
+            } else {
+              charIndex++;
+              typingEl.textContent = current.slice(0, charIndex);
+              if (charIndex === current.length) {
+                isDeleting = true;
+                setTimeout(tick, 1700);
+              } else {
+                setTimeout(tick, 75);
+              }
+            }
+          };
+
+          setTimeout(tick, 1500);
+        }
+      }
 
       const backToTopButton = document.querySelector('.back-to-top');
       if (backToTopButton) {
