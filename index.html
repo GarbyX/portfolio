@@ -1108,7 +1108,7 @@
           </svg>
         </a>
         <ul class="nav__items">
-          <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
+          <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
           <li class="nav__item"><a href="#clients" class="nav__link">Industries</a></li>
           <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
           <li class="nav__item"><a href="#case-study" class="nav__link">Case Study</a></li>
@@ -1130,7 +1130,7 @@
             cloud, backend, and mobile platforms.</p>
           <div class="btn-group">
             <a href="#contact" class="btn btn--pink">Get in touch</a>
-            <a href="#work" class="btn">View my work</a>
+            <a href="#projects" class="btn">View Projects</a>
           </div>
         </div>
       </div>
@@ -1138,10 +1138,10 @@
   </header>
 
   <main role="main">
-    <!-- ***** Work ***** -->
-    <section class="work" id="work">
+    <!-- ***** Projects ***** -->
+    <section class="work" id="projects">
       <div class="row">
-        <h2>My Work</h2>
+        <h2>Projects</h2>
         <div class="work__boxes">
           <!-- Fintech Backend -->
           <div class="work__box">
@@ -1183,16 +1183,16 @@
             </div>
           </div>
 
-          <!-- Lagos Port Cargo Pipeline -->
+          <!-- Lagos Port Cargo Manager -->
           <div class="work__box">
             <div class="work__text">
-              <h3>Lagos Port Cargo Pipeline</h3>
+              <h3>Lagos Port Cargo Manager</h3>
               <p>A real-time vessel tracking and multimodal logistics dashboard for Apapa and Tin Can Island ports in
-                Lagos. It shows vessels by berth stage, delay holds, live cargo discharge in TEU, and a harbor map, with
-                data from Firestore, Supabase and a live WebSocket feed.</p>
+                Lagos. It shows vessels by berth stage, delay holds, live cargo discharge in TEU, and a harbor map, built
+                with an Angular.js frontend, a Next.js backend, a PostgreSQL database, and a live WebSocket feed.</p>
               <ul class="work__list">
-                <li>TypeScript &amp; WebSockets</li>
-                <li>Firestore &amp; Supabase</li>
+                <li>Angular.js (Frontend) &amp; Next.js (Backend)</li>
+                <li>PostgreSQL Database &amp; WebSockets</li>
                 <li>Vercel Deployment</li>
               </ul>
               <div class="work__links">
@@ -1205,43 +1205,69 @@
             <div class="work__image-box">
               <button type="button" class="work__image-trigger gallery-trigger"
                 data-src="images/lagos-port-cargo-manager.vercel.app_.png"
-                data-title="Lagos Port Cargo Pipeline"
+                data-title="Lagos Port Cargo Manager"
                 data-demo="https://lagos-port-cargo-manager.vercel.app/">
                 <img src="images/lagos-port-cargo-manager.vercel.app_.png" class="work__image"
-                  alt="Screenshot of the Lagos Port Cargo Pipeline dashboard showing vessel tracking, harbor map and cargo status grid"
+                  alt="Screenshot of the Lagos Port Cargo Manager dashboard showing vessel tracking, harbor map and cargo status grid"
                   loading="lazy">
                 <span class="work__zoom-label">Inspect preview</span>
               </button>
             </div>
           </div>
 
-          <!-- NIMIS -->
+          <!-- PetroVault Coop -->
           <div class="work__box">
             <div class="work__text">
-              <h3>NIMIS: Maritime Intelligence &amp; Administration</h3>
-              <p>An interactive concept and command-center demonstration for Nigeria's maritime domain: maritime domain
-                awareness, automated cabotage and CVFF administration, STCW seafarer verification, ship registry,
-                ISPS/PSC, and MRCC search and rescue incident management.</p>
+              <h3>PetroVault Coop: Multi-Sig Approval Engine</h3>
+              <p>An oil &amp; gas cooperative multi-signature investment and expense approval engine built with Angular,
+                ASP.NET Core 8 Clean Architecture, PostgreSQL RowVersion optimistic concurrency, SignalR live
+                telemetry, and Stripe Connect treasury rails.</p>
               <ul class="work__list">
-                <li>Maritime Domain Awareness</li>
-                <li>Public Sector Workflow</li>
-                <li>Interactive Command Demo</li>
+                <li>Angular &amp; ASP.NET Core 8</li>
+                <li>PostgreSQL RowVersion &amp; RBAC Quorum</li>
+                <li>SignalR Telemetry &amp; Stripe Connect</li>
               </ul>
               <div class="work__links">
-                <a href="https://imias.vercel.app/" target="_blank" rel="noopener noreferrer" class="link__text">
+                <a href="https://petrovault.vercel.app/" target="_blank" rel="noopener noreferrer" class="link__text">
                   Visit Site <span>&rarr;</span>
                 </a>
               </div>
             </div>
             <div class="work__image-box">
-              <button type="button" class="work__image-trigger gallery-trigger"
-                data-src="images/imias.vercel.app_full.png"
-                data-title="NIMIS: Maritime Intelligence and Administration"
-                data-demo="https://imias.vercel.app/">
-                <img src="images/imias.vercel.app_screenshot.png" class="work__image"
-                  alt="Screenshot of the NIMIS command dashboard with maritime domain awareness radar" loading="lazy">
-                <span class="work__zoom-label">Full view</span>
-              </button>
+              <div class="work__diagram">
+                <svg viewBox="0 0 560 220" role="img"
+                  aria-label="Diagram showing PetroVault Coop multi-signature approval flow from funding request and 3/3 board quorum through .NET 8 and PostgreSQL RowVersion concurrency to Stripe Treasury disbursement">
+                  <defs>
+                    <marker id="pv-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+                      orient="auto">
+                      <path d="M0 0L10 5L0 10z" fill="#ff3258" />
+                    </marker>
+                  </defs>
+                  <g font-family="Jost,sans-serif" text-anchor="middle">
+                    <rect x="16" y="24" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="99" y="53" font-size="15" fill="#f0e9f2">Funding Request</text>
+                    <text x="99" y="72" font-size="11.5" fill="#f0e9f2" opacity="0.72">Oil &amp; Gas Ops &bull; RBAC</text>
+
+                    <rect x="16" y="128" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="99" y="157" font-size="15" fill="#f0e9f2">Board Quorum (3/3)</text>
+                    <text x="99" y="176" font-size="11.5" fill="#f0e9f2" opacity="0.72">SHA-256 Signatory Audit</text>
+
+                    <rect x="224" y="65" width="144" height="90" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <text x="296" y="100" font-size="15" fill="#f0e9f2">.NET 8 &amp; Postgres</text>
+                    <text x="296" y="119" font-size="11.5" fill="#f0e9f2" opacity="0.72">RowVersion (xmin)</text>
+                    <text x="296" y="136" font-size="11.5" fill="#f0e9f2" opacity="0.72">SignalR Live Sync</text>
+
+                    <rect x="410" y="75" width="134" height="70" rx="3" fill="#ff3258" stroke="#ff3258" stroke-width="2" />
+                    <text x="477" y="106" font-size="15" font-weight="500" fill="#000000">Stripe Treasury</text>
+                    <text x="477" y="124" font-size="11.5" fill="#000000" opacity="0.82">Verified Payouts</text>
+                  </g>
+                  <g stroke="#ff3258" stroke-width="2" fill="none" marker-end="url(#pv-ar)">
+                    <path d="M182 58H202V95H220" />
+                    <path d="M182 162H202V125H220" />
+                    <path d="M368 110H406" />
+                  </g>
+                </svg>
+              </div>
             </div>
           </div>
 
