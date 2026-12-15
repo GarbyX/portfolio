@@ -42,7 +42,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
     /* --------------------------------------- */
@@ -397,16 +398,16 @@
     }
 
     .nav__item:not(:last-child) {
-      margin-right: var(--gutter-medium);
+      margin-right: 3.6rem;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .nav {
         justify-content: space-between;
       }
 
       .nav__item:not(:last-child) {
-        margin-right: var(--gutter-normal);
+        margin-right: 2.4rem;
       }
     }
 
@@ -496,9 +497,12 @@
     }
 
     @keyframes blink-cursor {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: 1;
       }
+
       50% {
         opacity: 0;
       }
@@ -643,6 +647,11 @@
       transform: translateY(-2px);
     }
 
+    .work__image-trigger--contain {
+      background: #050507;
+      padding: 0 0 4.8rem;
+    }
+
     .work__image {
       width: 100%;
       height: auto;
@@ -650,6 +659,12 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: top;
+    }
+
+    .work__image--contain {
+      aspect-ratio: auto;
+      object-fit: contain;
+      background: #ffffff;
     }
 
     .work__zoom-label {
@@ -847,6 +862,180 @@
 
     .writing-block .posts li:hover {
       border-color: var(--pink);
+    }
+
+    /* --------------------------------------- */
+    /* ----- Articles & Certifications ----- */
+    /* --------------------------------------- */
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.8rem;
+    }
+
+    @media (max-width: 800px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .article-card {
+      border: var(--border-light);
+      background: var(--surface);
+      padding: 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .article-card:hover {
+      border-color: var(--pink);
+    }
+
+    .article-card__meta {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+
+    .article-card__title {
+      font-family: 'Jost', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1.25;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .article-card__title a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .article-card__title a:hover {
+      color: var(--pink);
+    }
+
+    .article-card__summary {
+      margin: 0;
+      color: var(--white-1);
+      font-size: 1.7rem;
+    }
+
+    .article-card__footer {
+      padding-top: 0.6rem;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.2rem;
+    }
+
+    @media (max-width: 800px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-card {
+      border: var(--border-light);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .cert-card:hover {
+      border-color: var(--pink);
+    }
+
+    .cert-card__trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-bottom: var(--border-light);
+      background: #ffffff;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .cert-card__image {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      padding: 1.2rem;
+      background: #ffffff;
+      transition: transform 0.25s ease;
+    }
+
+    .cert-card__trigger:hover .cert-card__image {
+      transform: scale(1.02);
+    }
+
+    .cert-card__trigger:hover .work__zoom-label {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .cert-card__body {
+      padding: 2.4rem 2.6rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.8rem;
+    }
+
+    .cert-card__issuer {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+
+    .cert-card__title {
+      font-family: 'Jost', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1.25;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .cert-card__meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.55rem;
+    }
+
+    .cert-card__actions {
+      margin-top: auto;
+      padding-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .about__credential {
+      display: inline-block;
+      margin: 0.6rem 0 0;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(255, 50, 88, 0.45);
+      background: rgba(255, 50, 88, 0.1);
+      color: var(--white);
+      font-family: 'Jost', sans-serif;
+      font-size: 1.6rem;
     }
 
     /* --------------------------------------- */
@@ -1145,14 +1334,17 @@
         <a href="#top" class="nav__brand" aria-label="Gabriel Madichie — Home">
           <svg class="nav__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="2" y="2" width="60" height="60" rx="12" fill="#000000" stroke="#ff3258" stroke-width="4" />
-            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="26" fill="#ff3258">GM</text>
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif"
+              font-weight="700" font-size="26" fill="#ff3258">GM</text>
           </svg>
         </a>
         <ul class="nav__items">
           <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
           <li class="nav__item"><a href="#clients" class="nav__link">Industries</a></li>
           <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+          <li class="nav__item"><a href="#articles" class="nav__link">Articles</a></li>
           <li class="nav__item"><a href="#case-study" class="nav__link">Case Study</a></li>
+          <li class="nav__item"><a href="#certifications" class="nav__link">Certifications</a></li>
           <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
           <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
@@ -1165,7 +1357,8 @@
             <span>Gabriel Madichie</span>
           </h1>
           <div class="header__typing" aria-live="polite">
-            I am <span class="typing" id="typing-role">an Enterprise Architect</span><span class="typing-cursor" aria-hidden="true">|</span>
+            I am <span class="typing" id="typing-role">an Enterprise Architect</span><span class="typing-cursor"
+              aria-hidden="true">|</span>
           </div>
           <p>Building secure, scalable software systems for shipping, fintech, edutech and oil &amp; gas across
             cloud, backend and mobile platforms.</p>
@@ -1207,8 +1400,7 @@
               </div>
             </div>
             <div class="work__image-box">
-              <button type="button" class="work__image-trigger gallery-trigger"
-                data-src="images/dashboard-preview.png"
+              <button type="button" class="work__image-trigger gallery-trigger" data-src="images/dashboard-preview.png"
                 data-title="Fintech Backend (C# / ASP.NET Core 9.0) — Sterling // Verse Dashboard Preview (Live demo to be added soon)"
                 data-demo="">
                 <img src="images/dashboard-preview.png" class="work__image"
@@ -1238,8 +1430,8 @@
                 </a>
                 <a href="https://github.com/GarbyX/fintech-backend-nodejs"
                   title="View Source Code on GitHub (opens in new tab)"
-                  aria-label="View Source Code on GitHub (opens in new tab)"
-                  target="_blank" rel="noopener noreferrer" class="work__code-link">
+                  aria-label="View Source Code on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer"
+                  class="work__code-link">
                   <svg class="work__code" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
                       d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
@@ -1249,12 +1441,12 @@
             </div>
             <div class="work__image-box">
               <a href="https://github.com/GarbyX/fintech-backend-nodejs" target="_blank" rel="noopener noreferrer"
-                class="work__image-trigger"
+                class="work__image-trigger work__image-trigger--contain"
                 title="View Fintech Backend (Node.js) on GitHub (opens in new tab)"
                 aria-label="View Fintech Backend (Node.js) on GitHub (opens in new tab)">
-                <img src="/src/assets/images/fintech_nodejs_preview_1797303025699.jpg" class="work__image"
-                  alt="Nova Ledger API Console preview for Fintech Backend (Node.js) showing multi-currency wallet liquidity, auditable double-entry transaction ledger and REST endpoint health"
-                  loading="lazy" referrerpolicy="no-referrer">
+                <img src="images/Fintech_serv_API_nodejs.png" class="work__image work__image--contain"
+                  alt="Swagger OpenAPI 3.0 documentation for the Fintech Service API built with Express and PostgreSQL showing auth register, login, wallet accounts and transfer endpoints"
+                  loading="lazy">
                 <span class="work__zoom-label">View source (opens in new tab) &nearr;</span>
               </a>
             </div>
@@ -1281,8 +1473,7 @@
             </div>
             <div class="work__image-box">
               <a href="https://lagos-port-cargo-manager.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="work__image-trigger"
-                title="Open Lagos Port Cargo Manager live site (opens in new tab)"
+                class="work__image-trigger" title="Open Lagos Port Cargo Manager live site (opens in new tab)"
                 aria-label="Open Lagos Port Cargo Manager live site (opens in new tab)">
                 <img src="images/lagos-port-cargo-manager.vercel.app_.png" class="work__image"
                   alt="Screenshot of the Lagos Port Cargo Manager dashboard showing vessel tracking, harbor map and cargo status grid"
@@ -1312,8 +1503,7 @@
             </div>
             <div class="work__image-box">
               <a href="https://petrovault.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="work__diagram work__diagram--link"
-                title="Open PetroVault Coop live site (opens in new tab)"
+                class="work__diagram work__diagram--link" title="Open PetroVault Coop live site (opens in new tab)"
                 aria-label="Open PetroVault Coop live site (opens in new tab)">
                 <svg viewBox="0 0 560 220" role="img"
                   aria-label="Diagram showing PetroVault Coop multi-signature approval flow from funding request and 3/3 board quorum through .NET 8 and PostgreSQL RowVersion concurrency to Stripe Treasury disbursement">
@@ -1324,20 +1514,25 @@
                     </marker>
                   </defs>
                   <g font-family="Jost,sans-serif" text-anchor="middle">
-                    <rect x="16" y="24" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="16" y="24" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="99" y="53" font-size="15" fill="#f0e9f2">Funding Request</text>
-                    <text x="99" y="72" font-size="11.5" fill="#f0e9f2" opacity="0.72">Oil &amp; Gas Ops &bull; RBAC</text>
+                    <text x="99" y="72" font-size="11.5" fill="#f0e9f2" opacity="0.72">Oil &amp; Gas Ops &bull;
+                      RBAC</text>
 
-                    <rect x="16" y="128" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="16" y="128" width="166" height="68" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="99" y="157" font-size="15" fill="#f0e9f2">Board Quorum (3/3)</text>
                     <text x="99" y="176" font-size="11.5" fill="#f0e9f2" opacity="0.72">SHA-256 Signatory Audit</text>
 
-                    <rect x="224" y="65" width="144" height="90" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="224" y="65" width="144" height="90" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="296" y="100" font-size="15" fill="#f0e9f2">.NET 8 &amp; Postgres</text>
                     <text x="296" y="119" font-size="11.5" fill="#f0e9f2" opacity="0.72">RowVersion (xmin)</text>
                     <text x="296" y="136" font-size="11.5" fill="#f0e9f2" opacity="0.72">SignalR Live Sync</text>
 
-                    <rect x="410" y="75" width="134" height="70" rx="3" fill="#ff3258" stroke="#ff3258" stroke-width="2" />
+                    <rect x="410" y="75" width="134" height="70" rx="3" fill="#ff3258" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="477" y="106" font-size="15" font-weight="500" fill="#000000">Stripe Treasury</text>
                     <text x="477" y="124" font-size="11.5" fill="#000000" opacity="0.82">Verified Payouts</text>
                   </g>
@@ -1385,23 +1580,28 @@
                     </marker>
                   </defs>
                   <g font-family="Jost,sans-serif" text-anchor="middle">
-                    <rect x="16" y="18" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="16" y="18" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="100" y="40" font-size="15" fill="#f0e9f2">Metrics</text>
                     <text x="100" y="57" font-size="11.5" fill="#f0e9f2" opacity="0.72">Prometheus</text>
 
-                    <rect x="16" y="85" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="16" y="85" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="100" y="107" font-size="15" fill="#f0e9f2">Logs</text>
                     <text x="100" y="124" font-size="11.5" fill="#f0e9f2" opacity="0.72">Fluent Bit &amp; Loki</text>
 
-                    <rect x="16" y="152" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="16" y="152" width="168" height="50" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="100" y="174" font-size="15" fill="#f0e9f2">Traces</text>
                     <text x="100" y="191" font-size="11.5" fill="#f0e9f2" opacity="0.72">OpenTelemetry</text>
 
-                    <rect x="232" y="75" width="128" height="70" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="232" y="75" width="128" height="70" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="296" y="106" font-size="15" fill="#f0e9f2">Telemetry</text>
                     <text x="296" y="124" font-size="11.5" fill="#f0e9f2" opacity="0.72">OTel &amp; PromQL</text>
 
-                    <rect x="404" y="75" width="140" height="70" rx="3" fill="#ff3258" stroke="#ff3258" stroke-width="2" />
+                    <rect x="404" y="75" width="140" height="70" rx="3" fill="#ff3258" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="474" y="106" font-size="15" font-weight="500" fill="#000000">Grafana</text>
                     <text x="474" y="124" font-size="11.5" fill="#000000" opacity="0.82">Dashboards &amp; Alerts</text>
                   </g>
@@ -1448,13 +1648,17 @@
                     </marker>
                   </defs>
                   <g font-family="Jost,sans-serif" font-size="16" fill="#f0e9f2" text-anchor="middle">
-                    <rect x="20" y="32" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="20" y="32" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="125" y="67">Authorization</text>
-                    <rect x="330" y="32" width="210" height="58" rx="3" fill="#ff3258" stroke="#ff3258" stroke-width="2" />
+                    <rect x="330" y="32" width="210" height="58" rx="3" fill="#ff3258" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="435" y="67" fill="#000000">Clearing</text>
-                    <rect x="330" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="330" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="435" y="167">Settlement</text>
-                    <rect x="20" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258" stroke-width="2" />
+                    <rect x="20" y="132" width="210" height="58" rx="3" fill="#000000" stroke="#ff3258"
+                      stroke-width="2" />
                     <text x="125" y="167">Reconciliation</text>
                   </g>
                   <g stroke="#ff3258" stroke-width="2" fill="none" marker-end="url(#pay-ar)">
@@ -1511,49 +1715,65 @@
             <div class="skill-badges">
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                    alt="Java logo" loading="lazy">
                 </span>
                 <span>Java</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C# logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg"
+                    alt="C# logo" loading="lazy">
                 </span>
                 <span>C#</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                    alt="TypeScript logo" loading="lazy">
                 </span>
                 <span>TypeScript</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                    alt="JavaScript logo" loading="lazy">
                 </span>
                 <span>JavaScript</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                    alt="Python logo" loading="lazy">
                 </span>
                 <span>Python</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="Dart logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg"
+                    alt="Dart logo" loading="lazy">
                 </span>
                 <span>Dart</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
+                    alt="PostgreSQL logo" loading="lazy">
                 </span>
                 <span>PostgreSQL</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                    alt="MySQL logo" loading="lazy">
                 </span>
                 <span>MySQL</span>
               </div>
@@ -1566,37 +1786,49 @@
             <div class="skill-badges">
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
+                    alt="Spring Boot logo" loading="lazy">
                 </span>
                 <span>Spring Boot</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET MAUI logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg"
+                    alt=".NET MAUI logo" loading="lazy">
                 </span>
                 <span>.NET MAUI</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                    alt="Node.js logo" loading="lazy">
                 </span>
                 <span>Node.js</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="Express.js logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
+                    alt="Express.js logo" loading="lazy">
                 </span>
                 <span>Express.js</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg"
+                    alt="Flutter logo" loading="lazy">
                 </span>
                 <span>Flutter</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xcode/xcode-original.svg" alt="Xcode logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xcode/xcode-original.svg"
+                    alt="Xcode logo" loading="lazy">
                 </span>
                 <span>Xcode (iOS)</span>
               </div>
@@ -1609,49 +1841,65 @@
             <div class="skill-badges">
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg"
+                    alt="AWS logo" loading="lazy">
                 </span>
                 <span>AWS</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="Microsoft Azure logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg"
+                    alt="Microsoft Azure logo" loading="lazy">
                 </span>
                 <span>Microsoft Azure</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
+                    alt="Google Cloud logo" loading="lazy">
                 </span>
                 <span>Google Cloud</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+                    alt="Docker logo" loading="lazy">
                 </span>
                 <span>Docker</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
+                    alt="Linux logo" loading="lazy">
                 </span>
                 <span>Linux</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git logo"
+                    loading="lazy">
                 </span>
                 <span>Git</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="CI/CD GitHub Actions logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg"
+                    alt="CI/CD GitHub Actions logo" loading="lazy">
                 </span>
                 <span>CI/CD Pipelines</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__logo-box">
-                  <img class="skill-badge__logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="Swagger OpenAPI logo" loading="lazy">
+                  <img class="skill-badge__logo"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg"
+                    alt="Swagger OpenAPI logo" loading="lazy">
                 </span>
                 <span>Swagger / OpenAPI</span>
               </div>
@@ -1664,15 +1912,20 @@
             <div class="skill-badges">
               <div class="skill-badge">
                 <span class="skill-badge__icon-box">
-                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="8.5" y="14" width="7" height="7" rx="1" /><path d="M10 6.5h4M6.5 10v2.5L10 14M17.5 10v2.5L14 14" />
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="8.5" y="14" width="7" height="7" rx="1" />
+                    <path d="M10 6.5h4M6.5 10v2.5L10 14M17.5 10v2.5L14 14" />
                   </svg>
                 </span>
                 <span>Microservices</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__icon-box">
-                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 12h16M14 6l6 6-6 6M10 6l-6 6 6 6" />
                   </svg>
                 </span>
@@ -1680,22 +1933,121 @@
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__icon-box">
-                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" /><path d="M9 12l2 2 4-4" />
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" />
+                    <path d="M9 12l2 2 4-4" />
                   </svg>
                 </span>
                 <span>E2E Encryption &amp; HMAC</span>
               </div>
               <div class="skill-badge">
                 <span class="skill-badge__icon-box">
-                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M10.5 7L6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
+                  <svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="2.5" />
+                    <circle cx="5" cy="19" r="2.5" />
+                    <circle cx="19" cy="19" r="2.5" />
+                    <path d="M10.5 7L6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
                   </svg>
                 </span>
                 <span>Distributed Systems</span>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Articles ***** -->
+    <section id="articles">
+      <div class="row">
+        <h2>Articles</h2>
+        <div class="articles-grid">
+          <article class="article-card">
+            <div>
+              <span class="article-card__meta">LinkedIn Article</span>
+              <h3 class="article-card__title">
+                <a href="https://www.linkedin.com/pulse/building-resilient-production-grade-fintech-backend-gabriel-jyrpe/"
+                  target="_blank" rel="noopener noreferrer">
+                  Building a Resilient, Production-Grade Fintech Backend in Node.js
+                </a>
+              </h3>
+            </div>
+            <p class="article-card__summary">Architectural walkthrough covering Express and PostgreSQL service
+              boundaries, strict validation, ledger integrity and lessons alongside enterprise C# (.NET) fintech
+              systems.</p>
+            <div class="article-card__footer">
+              <a href="https://www.linkedin.com/pulse/building-resilient-production-grade-fintech-backend-gabriel-jyrpe/"
+                target="_blank" rel="noopener noreferrer" class="link__text"
+                aria-label="Read Building a Resilient, Production-Grade Fintech Backend in Node.js on LinkedIn (opens in new tab)">
+                Read Article <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div>
+              <span class="article-card__meta">LinkedIn Article</span>
+              <h3 class="article-card__title">
+                <a href="https://www.linkedin.com/pulse/distributed-systems-here-what-actually-illustrate-gabriel-bybze/"
+                  target="_blank" rel="noopener noreferrer">
+                  Distributed Systems &mdash; Here Is What They Actually Illustrate
+                </a>
+              </h3>
+            </div>
+            <p class="article-card__summary">Why textbook distributed systems theory clicks the first time a payment
+              timeout triggers retries, highlighting idempotency, failure modes and state consistency.</p>
+            <div class="article-card__footer">
+              <a href="https://www.linkedin.com/pulse/distributed-systems-here-what-actually-illustrate-gabriel-bybze/"
+                target="_blank" rel="noopener noreferrer" class="link__text"
+                aria-label="Read Distributed Systems — Here Is What They Actually Illustrate on LinkedIn (opens in new tab)">
+                Read Article <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div>
+              <span class="article-card__meta">LinkedIn Post &bull; AppSec</span>
+              <h3 class="article-card__title">
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7503843703770443776/" target="_blank"
+                  rel="noopener noreferrer">
+                  Securing High-Frequency Inter-Bank APIs Against Replay Attacks &amp; Payload Tampering
+                </a>
+              </h3>
+            </div>
+            <p class="article-card__summary">Zero-trust request validation pipeline using dynamic HMAC-SHA256 payload
+              signing, nonce replay guards, Spring Security filters and automated key rotation.</p>
+            <div class="article-card__footer">
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7503843703770443776/" target="_blank"
+                rel="noopener noreferrer" class="link__text"
+                aria-label="Read Securing High-Frequency Inter-Bank APIs on LinkedIn (opens in new tab)">
+                Read Post <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div>
+              <span class="article-card__meta">LinkedIn Post &bull; McKinsey Forward Alum</span>
+              <h3 class="article-card__title">
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7224728408226705408/" target="_blank"
+                  rel="noopener noreferrer">
+                  Celebrating My McKinsey Forward Program Journey
+                </a>
+              </h3>
+            </div>
+            <p class="article-card__summary">Reflections from completing the McKinsey Forward program on structured
+              problem-solving, adaptable leadership and effective technical communication.</p>
+            <div class="article-card__footer">
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7224728408226705408/" target="_blank"
+                rel="noopener noreferrer" class="link__text"
+                aria-label="Read McKinsey Forward Program Journey post on LinkedIn (opens in new tab)">
+                Read Post <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1707,7 +2059,8 @@
         <div class="case-box">
           <h3>Securing high-frequency inter-bank APIs against replay attacks and payload tampering</h3>
           <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7503843703770443776/" target="_blank"
-              rel="noopener noreferrer" class="link__text">Read the original post on LinkedIn <span>&rarr;</span></a></p>
+              rel="noopener noreferrer" class="link__text">Read the original post on LinkedIn <span>&rarr;</span></a>
+          </p>
           <dl>
             <dt>The problem</dt>
             <dd>For high-value, cross-institution REST endpoints, basic OAuth2 tokens are not enough. You need
@@ -1717,7 +2070,8 @@
             <dt>The challenge</dt>
             <dd>High-frequency financial transactions are exposed to three threats:
               <ul>
-                <li><strong>Payload tampering:</strong> man-in-the-middle manipulation of high-value data in transit.</li>
+                <li><strong>Payload tampering:</strong> man-in-the-middle manipulation of high-value data in transit.
+                </li>
                 <li><strong>Replay attacks:</strong> intercepted requests re-submitted to drain accounts or duplicate
                   transfers.</li>
                 <li><strong>Key compromise:</strong> static signing keys are a long-term security liability.</li>
@@ -1729,7 +2083,8 @@
               <ul>
                 <li><strong>Dynamic HMAC-SHA256 payload signing:</strong> clients build a canonical string from HTTP
                   method, URI, timestamp, nonce and payload hash, sign it with a shared secret and send it in the
-                  <code>X-Signature</code>, <code>X-Timestamp</code> and <code>X-Nonce</code> headers.</li>
+                  <code>X-Signature</code>, <code>X-Timestamp</code> and <code>X-Nonce</code> headers.
+                </li>
                 <li><strong>Custom Spring Security filter pipeline:</strong> placed upstream of payload deserialization,
                   so malicious requests are rejected at the edge.</li>
                 <li><strong>Replay guard:</strong> request timestamps must fall inside a strict 300-second drift window
@@ -1770,6 +2125,165 @@
       </div>
     </section>
 
+    <!-- ***** Certifications ***** -->
+    <section id="certifications">
+      <div class="row">
+        <h2>Certifications &amp; Credentials</h2>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <a href="certifications/Corda_cert.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__trigger"
+              title="Open R3 Corda Certified Developer certificate PDF (opens in new tab)"
+              aria-label="Open R3 Corda Certified Developer certificate PDF (opens in new tab)">
+              <img src="certifications/Corda_cert.png" class="cert-card__image"
+                alt="R3 Corda Certified Developer certificate issued to Gabriel Madichie on November 29, 2022"
+                loading="lazy">
+              <span class="work__zoom-label">View PDF (opens in new tab) &nearr;</span>
+            </a>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">R3 &bull; Corda Blockchain</span>
+              <h3 class="cert-card__title">R3 Corda Certified Developer</h3>
+              <p class="cert-card__meta">Issued November 29, 2022 &bull; Blockchain Developer Certification</p>
+              <div class="cert-card__actions">
+                <a href="https://www.credly.com/go/qI8ccBVp" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  Verify on Credly <span>&rarr;</span>
+                </a>
+                <a href="certifications/Corda_cert.pdf" target="_blank" rel="noopener noreferrer" class="link__text">
+                  View PDF <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <button type="button" class="cert-card__trigger gallery-trigger" data-src="images/AI-cer.jpeg"
+              data-title="Microsoft Azure AI-900 Certification (Credential ID: D1A1CC9135DB387B)"
+              data-demo="https://www.credly.com/users/gabriel-madichie/badges"
+              data-demo-label="View Badges on Credly (opens in new tab)">
+              <img src="images/AI-cer.jpeg" class="cert-card__image"
+                alt="Microsoft Azure AI-900 certification issued to Gabriel Madichie on June 22, 2024" loading="lazy">
+              <span class="work__zoom-label">Inspect certificate</span>
+            </button>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">Microsoft Certified &bull; Exam AI-900</span>
+              <h3 class="cert-card__title">Microsoft Azure AI-900 Certification</h3>
+              <p class="cert-card__meta">Earned June 22, 2024 &bull; Credential ID: D1A1CC9135DB387B &bull; Cert #:
+                A5661F-50C44Q</p>
+              <div class="cert-card__actions">
+                <a href="https://www.credly.com/users/gabriel-madichie/badges" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  View on Credly <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <button type="button" class="cert-card__trigger gallery-trigger" data-src="images/McKinseyFwd.jpeg"
+              data-title="McKinsey &amp; Company Forward Program — McKinsey Forward Alum (July 30, 2024)"
+              data-demo="https://www.linkedin.com/feed/update/urn:li:activity:7224728408226705408/"
+              data-demo-label="Read Journey on LinkedIn (opens in new tab)">
+              <img src="images/McKinseyFwd.jpeg" class="cert-card__image"
+                alt="McKinsey & Company Forward Program completion certificate for Gabriel Madichie dated July 30, 2024"
+                loading="lazy">
+              <span class="work__zoom-label">Inspect certificate</span>
+            </button>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">McKinsey &amp; Company &bull; McKinsey Forward Alum</span>
+              <h3 class="cert-card__title">McKinsey Forward Program</h3>
+              <p class="cert-card__meta">Completed July 30, 2024 &bull; Structured problem-solving, communication and
+                digital leadership</p>
+              <div class="cert-card__actions">
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7224728408226705408/" target="_blank"
+                  rel="noopener noreferrer" class="link__text">
+                  View Program Post <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <a href="certifications/AWS_Certified_CLF-C02.pdf" target="_blank" rel="noopener noreferrer"
+              class="cert-card__trigger" title="Open AWS CLF-C02 Cloud Certification PDF (opens in new tab)"
+              aria-label="Open AWS CLF-C02 Cloud Certification PDF (opens in new tab)">
+              <img src="certifications/AWS_Certified_CLF-C02.png" class="cert-card__image"
+                alt="AWS CLF-C02 Cloud Certification (AWS Certified Cloud Practitioner) issued to Gabriel Madichie on July 20, 2024"
+                loading="lazy">
+              <span class="work__zoom-label">View PDF (opens in new tab) &nearr;</span>
+            </a>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">Amazon Web Services &bull; Exam CLF-C02</span>
+              <h3 class="cert-card__title">AWS CLF-C02 Cloud Certification</h3>
+              <p class="cert-card__meta">Issued July 20, 2024 (Expires July 20, 2027) &bull; Validation Code:
+                dabf4d1bfd474c4ba2da105f87ce8705</p>
+              <div class="cert-card__actions">
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7220910106408849408/" target="_blank"
+                  rel="noopener noreferrer" class="link__text">
+                  View LinkedIn Post <span>&rarr;</span>
+                </a>
+                <a href="certifications/AWS_Certified_CLF-C02.pdf" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  View PDF <span>&rarr;</span>
+                </a>
+                <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener noreferrer"
+                  class="link__text">
+                  Verify on AWS <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <a href="https://www.udemy.com/certificate/UC-c6b17983-863d-4cdd-8dad-e33dbae365f3/" target="_blank"
+              rel="noopener noreferrer" class="cert-card__trigger"
+              title="Verify Master Course in Data Architecture 2.0 certificate on Udemy (opens in new tab)"
+              aria-label="Verify Master Course in Data Architecture 2.0 certificate on Udemy (opens in new tab)">
+              <img src="images/Udemy-cert.jpg" class="cert-card__image"
+                alt="Udemy Certificate of Completion for Master Course in Data Architecture 2.0 awarded to Gabriel Madichie on March 5, 2023"
+                loading="lazy">
+              <span class="work__zoom-label">Verify certificate (opens in new tab) &nearr;</span>
+            </a>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">Udemy Certificate</span>
+              <h3 class="cert-card__title">Master Course in Data Architecture 2.0</h3>
+              <p class="cert-card__meta">Completed March 5, 2023 &bull; Credential ID:
+                UC-c6b17983-863d-4cdd-8dad-e33dbae365f3</p>
+              <div class="cert-card__actions">
+                <a href="https://www.udemy.com/certificate/UC-c6b17983-863d-4cdd-8dad-e33dbae365f3/" target="_blank"
+                  rel="noopener noreferrer" class="link__text">
+                  Verify Certificate <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <a href="https://www.udemy.com/certificate/UC-0f899753-6b82-42e4-a6a2-598082862bb8/" target="_blank"
+              rel="noopener noreferrer" class="cert-card__trigger"
+              title="Verify Spring Boot 2 &amp; React FullStack Development certificate on Udemy (opens in new tab)"
+              aria-label="Verify Spring Boot 2 &amp; React FullStack Development certificate on Udemy (opens in new tab)">
+              <img src="images/Udemy-cert-SB-React.jpg" class="cert-card__image"
+                alt="Udemy Certificate of Completion for Spring Boot 2 & React FullStack Development awarded to Gabriel Madichie on March 23, 2022"
+                loading="lazy">
+              <span class="work__zoom-label">Verify certificate (opens in new tab) &nearr;</span>
+            </a>
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">Udemy Certificate</span>
+              <h3 class="cert-card__title">Spring Boot 2 &amp; React FullStack Development</h3>
+              <p class="cert-card__meta">Completed March 23, 2022 &bull; Credential ID:
+                UC-0f899753-6b82-42e4-a6a2-598082862bb8</p>
+              <div class="cert-card__actions">
+                <a href="https://www.udemy.com/certificate/UC-0f899753-6b82-42e4-a6a2-598082862bb8/" target="_blank"
+                  rel="noopener noreferrer" class="link__text">
+                  Verify Certificate <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ***** About ***** -->
     <section class="about" id="about">
       <div class="row">
@@ -1783,11 +2297,13 @@
             <p>I build secure enterprise applications that scale: from automated bulk data ingestion pipelines for
               national public sector bodies to mission-critical fintech payment systems, across B2B, B2C and B2G. I
               enjoy high-impact projects built on cloud architectures, microservices and distributed systems.</p>
+            <p class="about__credential">McKinsey Forward Alum &bull; R3 Corda Certified Developer &bull; AWS CLF-C02
+              &bull;
+              Microsoft Azure AI-900</p>
             <div class="btn-group">
-              <a href="https://www.linkedin.com/in/gabriel13/" target="_blank" rel="noopener noreferrer"
-                class="btn">My Resume</a>
-              <a href="https://www.credly.com/users/gabriel-madichie/badges" target="_blank" rel="noopener noreferrer"
-                class="btn btn--pink">Certifications</a>
+              <a href="https://www.linkedin.com/in/gabriel13/" target="_blank" rel="noopener noreferrer" class="btn">My
+                Resume</a>
+              <a href="#certifications" class="btn btn--pink">Certifications</a>
             </div>
           </div>
           <div class="about__photo-container">
@@ -1817,13 +2333,16 @@
             <li><a href="https://www.credly.com/users/gabriel-madichie/badges" target="_blank"
                 rel="noopener noreferrer">Credly</a><small>Verified professional certifications</small></li>
             <li><a href="https://www.cloudskillsboost.google/public_profiles/eceeec99-8a49-43e0-99cf-1ef0aa669035"
-                target="_blank" rel="noopener noreferrer">Google Cloud Skills Boost</a> &amp; <a
-                href="https://me.developers.google.com/u/garby" target="_blank" rel="noopener noreferrer">Google
-                Developer Profile</a></li>
+                target="_blank" rel="noopener noreferrer">Google Cloud Skills Boost</a><small>Cloud architecture and
+                Kubernetes skill badges</small></li>
+            <li><a href="https://me.developers.google.com/u/garby" target="_blank" rel="noopener noreferrer">Google
+                Developer Profile</a><small>Google developer credentials and community badges</small></li>
             <li><a href="https://www.salesforce.com/trailblazer/garbriel" target="_blank"
-                rel="noopener noreferrer">Salesforce Trailblazer</a> &amp; <a
-                href="https://app.pluralsight.com/profile/gabriel-madichie" target="_blank"
-                rel="noopener noreferrer">Pluralsight</a></li>
+                rel="noopener noreferrer">Salesforce Trailblazer</a><small>Enterprise CRM and cloud platform learning
+                badges</small></li>
+            <li><a href="https://app.pluralsight.com/profile/gabriel-madichie" target="_blank"
+                rel="noopener noreferrer">Pluralsight</a><small>Verified software engineering skill assessments</small>
+            </li>
             <li><a href="https://community.andela.com/u/ae708fd5" target="_blank" rel="noopener noreferrer">Andela
                 Community</a><small>Mentor</small></li>
           </ul>
@@ -1873,8 +2392,7 @@
           </a>
         </li>
         <li class="footer__social-link-item">
-          <a href="mailto:amadichie@yahoo.com" title="Send Email" aria-label="Send Email"
-            class="footer__social-link">
+          <a href="mailto:amadichie@yahoo.com" title="Send Email" aria-label="Send Email" class="footer__social-link">
             <svg class="footer__social-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
