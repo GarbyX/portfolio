@@ -600,6 +600,22 @@
       width: 3rem;
     }
 
+    .work__note {
+      margin: 1.4rem 0 0;
+      font-size: 1.55rem;
+      color: var(--muted);
+    }
+
+    .work__status {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border: var(--border-light);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 1.6rem;
+    }
+
     .work__image-box {
       flex: 1;
       display: flex;
@@ -616,10 +632,13 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
+      text-decoration: none;
+      color: inherit;
       transition: border-color 0.2s ease, transform 0.25s ease;
     }
 
-    .work__image-trigger:hover {
+    .work__image-trigger:hover,
+    .work__image-trigger:focus-visible {
       border-color: var(--pink);
       transform: translateY(-2px);
     }
@@ -637,18 +656,40 @@
       position: absolute;
       right: 1.4rem;
       bottom: 1.4rem;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       border: 1px solid var(--pink);
       color: var(--white);
       font-family: 'Jost', sans-serif;
       font-size: 1.4rem;
       padding: 0.4rem 1.2rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .work__image-trigger:hover .work__zoom-label,
+    .work__diagram--link:hover .work__zoom-label {
+      background: var(--pink);
+      color: var(--white);
     }
 
     .work__diagram {
       border: var(--border-light);
       background: var(--surface);
       padding: 2rem;
+    }
+
+    .work__diagram--link {
+      display: block;
+      position: relative;
+      padding: 2rem 2rem 5.6rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.25s ease;
+    }
+
+    .work__diagram--link:hover,
+    .work__diagram--link:focus-visible {
+      border-color: var(--pink);
+      transform: translateY(-2px);
     }
 
     .work__diagram svg {
@@ -1126,8 +1167,8 @@
           <div class="header__typing" aria-live="polite">
             I am <span class="typing" id="typing-role">an Enterprise Architect</span><span class="typing-cursor" aria-hidden="true">|</span>
           </div>
-          <p>Building secure, scalable software systems for shipping, fintech, edutech, and oil &amp; gas across
-            cloud, backend, and mobile platforms.</p>
+          <p>Building secure, scalable software systems for shipping, fintech, edutech and oil &amp; gas across
+            cloud, backend and mobile platforms.</p>
           <div class="btn-group">
             <a href="#contact" class="btn btn--pink">Get in touch</a>
             <a href="#projects" class="btn">View Projects</a>
@@ -1143,12 +1184,47 @@
       <div class="row">
         <h2>Projects</h2>
         <div class="work__boxes">
-          <!-- Fintech Backend -->
+          <!-- Fintech Backend (C# / ASP.NET Core 9.0) -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Fintech Backend (C# / ASP.NET Core 9.0)</h3>
+              <p>An enterprise fintech backend and treasury platform built in C# with ASP.NET Core 9.0 and a
+                React/Vite frontend. Architected around SOLID principles, Clean Architecture, Dependency Injection, CQRS
+                and Repository/Unit of Work patterns, with strict request validation and idempotent double-entry ledgers
+                so financial state changes remain auditable and resilient.</p>
+              <p class="work__note">Codebase is confidential at the moment &mdash; I can provide a live walkthrough demo
+                of the app features on request.</p>
+              <ul class="work__list">
+                <li>C# / ASP.NET Core 9.0 &amp; React / Vite</li>
+                <li>SOLID, Clean Architecture &amp; Dependency Injection</li>
+                <li>CQRS, Idempotency &amp; Auditable Ledgers</li>
+              </ul>
+              <div class="work__links">
+                <span class="work__status">Live Demo: To be added soon</span>
+                <a href="#contact" class="link__text">
+                  Request Walkthrough Demo <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <button type="button" class="work__image-trigger gallery-trigger"
+                data-src="images/dashboard-preview.png"
+                data-title="Fintech Backend (C# / ASP.NET Core 9.0) — Sterling // Verse Dashboard Preview (Live demo to be added soon)"
+                data-demo="">
+                <img src="images/dashboard-preview.png" class="work__image"
+                  alt="Preview of the Sterling Verse fintech dashboard built with ASP.NET Core 9.0 and React/Vite showing liquidity, recent ledgers and capital transfer"
+                  loading="lazy">
+                <span class="work__zoom-label">Inspect preview &bull; Live demo coming soon</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fintech Backend (Node.js) -->
           <div class="work__box">
             <div class="work__text">
               <h3>Fintech Backend (Node.js)</h3>
               <p>A RESTful backend API for fintech applications built with Node.js. It handles customer onboarding,
-                wallet balances, transaction ledgers, and role-based authentication, structured around clear service
+                wallet balances, transaction ledgers and role-based authentication, structured around clear service
                 boundaries and strict request validation so financial state changes remain auditable.</p>
               <ul class="work__list">
                 <li>Node.js &amp; Express</li>
@@ -1160,7 +1236,9 @@
                   class="link__text">
                   View Source <span>&rarr;</span>
                 </a>
-                <a href="https://github.com/GarbyX/fintech-backend-nodejs" title="View Source Code on GitHub"
+                <a href="https://github.com/GarbyX/fintech-backend-nodejs"
+                  title="View Source Code on GitHub (opens in new tab)"
+                  aria-label="View Source Code on GitHub (opens in new tab)"
                   target="_blank" rel="noopener noreferrer" class="work__code-link">
                   <svg class="work__code" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
@@ -1170,16 +1248,15 @@
               </div>
             </div>
             <div class="work__image-box">
-              <button type="button" class="work__image-trigger gallery-trigger"
-                data-src="images/dashboard-preview.png"
-                data-title="Fintech Backend (Node.js) — Sterling // Verse Dashboard Preview"
-                data-demo="https://github.com/GarbyX/fintech-backend-nodejs"
-                data-demo-label="View Source on GitHub">
-                <img src="images/dashboard-preview.png" class="work__image"
-                  alt="Preview of the Sterling Verse fintech dashboard showing liquidity, recent ledgers and capital transfer"
-                  loading="lazy">
-                <span class="work__zoom-label">Inspect preview</span>
-              </button>
+              <a href="https://github.com/GarbyX/fintech-backend-nodejs" target="_blank" rel="noopener noreferrer"
+                class="work__image-trigger"
+                title="View Fintech Backend (Node.js) on GitHub (opens in new tab)"
+                aria-label="View Fintech Backend (Node.js) on GitHub (opens in new tab)">
+                <img src="/src/assets/images/fintech_nodejs_preview_1797303025699.jpg" class="work__image"
+                  alt="Nova Ledger API Console preview for Fintech Backend (Node.js) showing multi-currency wallet liquidity, auditable double-entry transaction ledger and REST endpoint health"
+                  loading="lazy" referrerpolicy="no-referrer">
+                <span class="work__zoom-label">View source (opens in new tab) &nearr;</span>
+              </a>
             </div>
           </div>
 
@@ -1188,12 +1265,12 @@
             <div class="work__text">
               <h3>Lagos Port Cargo Manager</h3>
               <p>A real-time vessel tracking and multimodal logistics dashboard for Apapa and Tin Can Island ports in
-                Lagos. It shows vessels by berth stage, delay holds, live cargo discharge in TEU, and a harbor map, built
-                with an Angular.js frontend, a Next.js backend, a PostgreSQL database, and a live WebSocket feed.</p>
+                Lagos. It shows vessels by berth stage, delay holds, live cargo discharge in TEU and a harbor map, built
+                with an Angular.js frontend, a Next.js backend, a PostgreSQL database and a live WebSocket feed.</p>
               <ul class="work__list">
                 <li>Angular.js (Frontend) &amp; Next.js (Backend)</li>
                 <li>PostgreSQL Database &amp; WebSockets</li>
-                <li>Vercel Deployment</li>
+                <li>Live Deployment</li>
               </ul>
               <div class="work__links">
                 <a href="https://lagos-port-cargo-manager.vercel.app/" target="_blank" rel="noopener noreferrer"
@@ -1203,15 +1280,15 @@
               </div>
             </div>
             <div class="work__image-box">
-              <button type="button" class="work__image-trigger gallery-trigger"
-                data-src="images/lagos-port-cargo-manager.vercel.app_.png"
-                data-title="Lagos Port Cargo Manager"
-                data-demo="https://lagos-port-cargo-manager.vercel.app/">
+              <a href="https://lagos-port-cargo-manager.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="work__image-trigger"
+                title="Open Lagos Port Cargo Manager live site (opens in new tab)"
+                aria-label="Open Lagos Port Cargo Manager live site (opens in new tab)">
                 <img src="images/lagos-port-cargo-manager.vercel.app_.png" class="work__image"
                   alt="Screenshot of the Lagos Port Cargo Manager dashboard showing vessel tracking, harbor map and cargo status grid"
                   loading="lazy">
-                <span class="work__zoom-label">Inspect preview</span>
-              </button>
+                <span class="work__zoom-label">Visit live site (opens in new tab) &nearr;</span>
+              </a>
             </div>
           </div>
 
@@ -1221,7 +1298,7 @@
               <h3>PetroVault Coop: Multi-Sig Approval Engine</h3>
               <p>An oil &amp; gas cooperative multi-signature investment and expense approval engine built with Angular,
                 ASP.NET Core 8 Clean Architecture, PostgreSQL RowVersion optimistic concurrency, SignalR live
-                telemetry, and Stripe Connect treasury rails.</p>
+                telemetry and Stripe Connect treasury rails.</p>
               <ul class="work__list">
                 <li>Angular &amp; ASP.NET Core 8</li>
                 <li>PostgreSQL RowVersion &amp; RBAC Quorum</li>
@@ -1234,7 +1311,10 @@
               </div>
             </div>
             <div class="work__image-box">
-              <div class="work__diagram">
+              <a href="https://petrovault.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="work__diagram work__diagram--link"
+                title="Open PetroVault Coop live site (opens in new tab)"
+                aria-label="Open PetroVault Coop live site (opens in new tab)">
                 <svg viewBox="0 0 560 220" role="img"
                   aria-label="Diagram showing PetroVault Coop multi-signature approval flow from funding request and 3/3 board quorum through .NET 8 and PostgreSQL RowVersion concurrency to Stripe Treasury disbursement">
                   <defs>
@@ -1267,7 +1347,8 @@
                     <path d="M368 110H406" />
                   </g>
                 </svg>
-              </div>
+                <span class="work__zoom-label">Visit live site (opens in new tab) &nearr;</span>
+              </a>
             </div>
           </div>
 
@@ -1276,8 +1357,8 @@
             <div class="work__text">
               <h3>Observability Informatic</h3>
               <p>An interactive SRE observability guide and real-time telemetry simulator covering the three
-                pillars&mdash;metrics, logs, and distributed traces&mdash;with Prometheus, Grafana, OpenTelemetry,
-                Fluent Bit, and Loki.</p>
+                pillars&mdash;metrics, logs and distributed traces&mdash;with Prometheus, Grafana, OpenTelemetry,
+                Fluent Bit and Loki.</p>
               <ul class="work__list">
                 <li>Prometheus, Grafana &amp; PromQL</li>
                 <li>OpenTelemetry &amp; Distributed Tracing</li>
@@ -1291,9 +1372,12 @@
               </div>
             </div>
             <div class="work__image-box">
-              <div class="work__diagram">
+              <a href="https://observability-infomatic.netlify.app/" target="_blank" rel="noopener noreferrer"
+                class="work__diagram work__diagram--link"
+                title="Open Observability Informatic live site (opens in new tab)"
+                aria-label="Open Observability Informatic live site (opens in new tab)">
                 <svg viewBox="0 0 560 220" role="img"
-                  aria-label="Diagram showing observability telemetry flow from metrics, logs, and traces through OpenTelemetry and PromQL to Grafana dashboards and alerts">
+                  aria-label="Diagram showing observability telemetry flow from metrics, logs and traces through OpenTelemetry and PromQL to Grafana dashboards and alerts">
                   <defs>
                     <marker id="obs-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
                       orient="auto">
@@ -1328,7 +1412,8 @@
                     <path d="M360 110H400" />
                   </g>
                 </svg>
-              </div>
+                <span class="work__zoom-label">Visit live site (opens in new tab) &nearr;</span>
+              </a>
             </div>
           </div>
 
@@ -1350,7 +1435,10 @@
               </div>
             </div>
             <div class="work__image-box">
-              <div class="work__diagram">
+              <a href="https://payments-infomatic.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="work__diagram work__diagram--link"
+                title="Open Payments Journey Guide live site (opens in new tab)"
+                aria-label="Open Payments Journey Guide live site (opens in new tab)">
                 <svg viewBox="0 0 560 220" role="img"
                   aria-label="Diagram showing card and bank payment flow from authorization to clearing, settlement and reconciliation">
                   <defs>
@@ -1375,7 +1463,8 @@
                     <path d="M330 161H236" />
                   </g>
                 </svg>
-              </div>
+                <span class="work__zoom-label">Visit live site (opens in new tab) &nearr;</span>
+              </a>
             </div>
           </div>
         </div>
@@ -1639,11 +1728,11 @@
             <dd>
               <ul>
                 <li><strong>Dynamic HMAC-SHA256 payload signing:</strong> clients build a canonical string from HTTP
-                  method, URI, timestamp, nonce and payload hash, sign it with a shared secret, and send it in the
+                  method, URI, timestamp, nonce and payload hash, sign it with a shared secret and send it in the
                   <code>X-Signature</code>, <code>X-Timestamp</code> and <code>X-Nonce</code> headers.</li>
                 <li><strong>Custom Spring Security filter pipeline:</strong> placed upstream of payload deserialization,
                   so malicious requests are rejected at the edge.</li>
-                <li><strong>Replay guard:</strong> request timestamps must fall inside a strict 300-second drift window,
+                <li><strong>Replay guard:</strong> request timestamps must fall inside a strict 300-second drift window
                   and nonces are tracked in a distributed cache to prevent re-execution.</li>
                 <li><strong>Hash verification:</strong> the HMAC digest is re-computed over the raw input stream to
                   verify payload authenticity.</li>
@@ -1670,7 +1759,7 @@
             <li>
               <a href="https://dev.to/garbyx/a-comprehensive-guide-to-aws-ec2-getting-started-best-practices-and-advanced-tips-n20"
                 target="_blank" rel="noopener noreferrer">A Comprehensive Guide to AWS EC2: Getting Started, Best
-                Practices, and Advanced Tips</a>
+                Practices and Advanced Tips</a>
               <small>dev.to &bull; January 2024</small>
             </li>
           </ul>
@@ -1812,7 +1901,7 @@
         <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous screenshot">Prev</button>
         <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next screenshot">Next</button>
         <a class="lightbox-btn primary" id="lightbox-demo" href="#" target="_blank" rel="noopener noreferrer"
-          hidden>Open live demo</a>
+          hidden>Open live demo (opens in new tab)</a>
         <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close preview">Close</button>
       </div>
     </div>
@@ -1929,6 +2018,11 @@
       const closeBtn = document.getElementById('lightbox-close');
       let currentIndex = 0;
 
+      if (triggers.length <= 1) {
+        prevBtn.hidden = true;
+        nextBtn.hidden = true;
+      }
+
       const showSlide = (index) => {
         currentIndex = (index + triggers.length) % triggers.length;
         const trigger = triggers[currentIndex];
@@ -1938,7 +2032,7 @@
         title.textContent = trigger.dataset.title || '';
         if (trigger.dataset.demo) {
           demoLink.href = trigger.dataset.demo;
-          demoLink.textContent = trigger.dataset.demoLabel || 'Open live demo';
+          demoLink.textContent = trigger.dataset.demoLabel || 'Open live demo (opens in new tab)';
           demoLink.hidden = false;
         } else {
           demoLink.hidden = true;
